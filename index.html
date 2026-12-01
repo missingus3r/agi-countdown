@@ -2003,6 +2003,7 @@ const models = [
 {name:"LongCat-2.5",date:"2026-11-02",company:"Meituan",open:true,intelligence:40,type:"Multimodal MoE 1.6T (~48B active), MIT weights",cat:"llm"},
 {name:"Seedream 5.5",date:"2026-11-09",company:"ByteDance",open:false,intelligence:19,type:"Image Gen + multi-round editing, native RGBA",cat:"image"},
 {name:"MiniMax H3-Image",date:"2026-11-10",company:"MiniMax",open:true,intelligence:18,type:"Image Gen (4K, open)",cat:"image"},
+{name:"Mistral Multimodal Embed",date:"2026-11-30",company:"Mistral AI",open:true,intelligence:9,type:"Multimodal embeddings (1.2B)",cat:"multi"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3027,6 +3028,7 @@ const modelUrls={
 "Ripple-65B Preview":"https://www.ricursive.com/ripple",
 "ChatGPT Images 2.6":"https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
 "LongCat-2.5":"https://huggingface.co/meituan-longcat/LongCat-2.5",
+"Mistral Multimodal Embed":"https://mistral.ai/news/mistral-multimodal-embed",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
@@ -4045,9 +4047,9 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-11-28",
+  checked:"2026-12-01",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-11-21",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-11-25",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
      top:[["Claude Fable 5.2",70.06,"%"],["Claude Sonnet 5.5",69.45,"%"],["Gemini 4 Neon",69.23,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
