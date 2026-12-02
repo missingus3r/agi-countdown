@@ -2004,6 +2004,8 @@ const models = [
 {name:"Seedream 5.5",date:"2026-11-09",company:"ByteDance",open:false,intelligence:19,type:"Image Gen + multi-round editing, native RGBA",cat:"image"},
 {name:"MiniMax H3-Image",date:"2026-11-10",company:"MiniMax",open:true,intelligence:18,type:"Image Gen (4K, open)",cat:"image"},
 {name:"Mistral Multimodal Embed",date:"2026-11-30",company:"Mistral AI",open:true,intelligence:9,type:"Multimodal embeddings (1.2B)",cat:"multi"},
+{name:"Amazon Ergo",date:"2026-12-01",company:"Amazon",open:true,intelligence:58,type:"Open coding MoE (1.1T-A55B, 1M ctx)",cat:"code"},
+{name:"CellGemma",date:"2026-12-01",company:"Google DeepMind",open:true,intelligence:3,type:"Cell-response model (Gemma 4 E4B)",cat:"multi"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3029,6 +3031,8 @@ const modelUrls={
 "ChatGPT Images 2.6":"https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
 "LongCat-2.5":"https://huggingface.co/meituan-longcat/LongCat-2.5",
 "Mistral Multimodal Embed":"https://mistral.ai/news/mistral-multimodal-embed",
+"Amazon Ergo":"https://www.aboutamazon.com/amazon-ergo",
+"CellGemma":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
