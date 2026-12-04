@@ -2008,6 +2008,7 @@ const models = [
 {name:"CellGemma",date:"2026-12-01",company:"Google DeepMind",open:true,intelligence:3,type:"Cell-response model (Gemma 4 E4B)",cat:"multi"},
 {name:"Gemini 4 Live",date:"2026-12-02",company:"Google",open:false,intelligence:50,type:"Speech-to-speech model",cat:"audio"},
 {name:"Gemini 4 Live Translate",date:"2026-12-02",company:"Google",open:false,intelligence:30,type:"Live speech translation",cat:"audio"},
+{name:"Truffle¹",date:"2026-11-30",company:"Truffle",open:false,intelligence:1,type:"Personal AI computer",cat:"hardware"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3037,6 +3038,7 @@ const modelUrls={
 "CellGemma":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
 "Gemini 4 Live":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
 "Gemini 4 Live Translate":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+"Truffle¹":"https://truffle.net/",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
@@ -3296,7 +3298,7 @@ const i18n={
     search:"Search model, company...",
     range:"Range:",sort:"Sort:",date:"Date",intel:"Intelligence",
     all:"All",noR:"Non-Reasoning",
-    cats:{all:"All",text:"Text",code:"Code",image:"Image",video:"Video",audio:"Audio",multi:"Multi",reasoning:"Reasoning",world:"World","3d":"3D",novelty:"Novelty"},
+    cats:{all:"All",text:"Text",code:"Code",image:"Image",video:"Video",audio:"Audio",multi:"Multi",reasoning:"Reasoning",world:"World","3d":"3D",hardware:"AI Hardware",novelty:"Novelty"},
     showing:"Showing",openPct:"Open",avgIntel:"Avg Intel",top:"Top",maxIntel:"Max Intel",
     noRes:"No results",intelRank:"Intelligence Ranking",models:"models",
     yAxis:"INTELLIGENCE",thisM:"This",avg:"Avg",max:"Max",vs:"vs",
@@ -3387,7 +3389,7 @@ const i18n={
     search:"Buscar modelo, empresa...",
     range:"Rango:",sort:"Ordenar:",date:"Fecha",intel:"Inteligencia",
     all:"Todos",noR:"Sin Reasoning",
-    cats:{all:"Todos",text:"Texto",code:"C\u00f3digo",image:"Imagen",video:"Video",audio:"Audio",multi:"Multi",reasoning:"Reasoning",world:"Mundo","3d":"3D",novelty:"Novelty"},
+    cats:{all:"Todos",text:"Texto",code:"C\u00f3digo",image:"Imagen",video:"Video",audio:"Audio",multi:"Multi",reasoning:"Reasoning",world:"Mundo","3d":"3D",hardware:"Hardware IA",novelty:"Novelty"},
     showing:"Mostrando",openPct:"Open",avgIntel:"Intel promedio",top:"Top",maxIntel:"Max Intel",
     noRes:"Sin resultados",intelRank:"Ranking por Inteligencia",models:"modelos",
     yAxis:"INTELIGENCIA",thisM:"Este",avg:"Avg",max:"Max",vs:"vs",
@@ -3478,7 +3480,7 @@ const i18n={
     search:"Buscar modelo, empresa...",
     range:"Intervalo:",sort:"Ordenar:",date:"Data",intel:"Intelig\u00eancia",
     all:"Todos",noR:"Sem Reasoning",
-    cats:{all:"Todos",text:"Texto",code:"C\u00f3digo",image:"Imagem",video:"V\u00eddeo",audio:"\u00c1udio",multi:"Multi",reasoning:"Reasoning",world:"Mundo","3d":"3D",novelty:"Novelty"},
+    cats:{all:"Todos",text:"Texto",code:"C\u00f3digo",image:"Imagem",video:"V\u00eddeo",audio:"\u00c1udio",multi:"Multi",reasoning:"Reasoning",world:"Mundo","3d":"3D",hardware:"Hardware IA",novelty:"Novelty"},
     showing:"Mostrando",openPct:"Open",avgIntel:"Intel m\u00e9dia",top:"Top",maxIntel:"Max Intel",
     noRes:"Sem resultados",intelRank:"Ranking por Intelig\u00eancia",models:"modelos",
     yAxis:"INTELIG\u00caNCIA",thisM:"Este",avg:"M\u00e9d",max:"M\u00e1x",vs:"vs",
@@ -3665,7 +3667,7 @@ const typeBtnContainer=document.getElementById("typeButtons");
 
 // Build cat buttons
 const catBtnContainer=document.getElementById("catButtons");
-const catKeys=["all","text","code","image","video","audio","multi","reasoning","world","3d","finetuned","novelty"];
+const catKeys=["all","text","code","image","video","audio","multi","reasoning","world","3d","hardware","finetuned","novelty"];
 catKeys.forEach(c=>{
   const btn=document.createElement("button");
   btn.className="type-btn"+(c==="all"?" active":"");
