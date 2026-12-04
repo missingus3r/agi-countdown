@@ -621,7 +621,6 @@ try{var _tn=localStorage.getItem('themeName')||'aurora';if(_tn!=='classic')docum
     <button class="tab-btn" data-tab="tab-companies">Companies</button>
     <button class="tab-btn" data-tab="tab-robotics">Robotics</button>
     <button class="tab-btn" data-tab="tab-glasses">Smart Glasses</button>
-    <button class="tab-btn" data-tab="tab-games">Vibe-coded Games</button>
     <button class="tab-btn" data-tab="tab-pricing">Pricing</button>
     <button class="tab-btn" data-tab="tab-api">API</button>
     <button class="tab-btn" data-tab="tab-contact">Contact</button>
@@ -805,16 +804,6 @@ try{var _tn=localStorage.getItem('themeName')||'aurora';if(_tn!=='classic')docum
     <p class="sub" id="glassesSub">Lentes inteligentes y AR: HUD, waveguide, AI on-device, AR display y wearables productivos.</p>
     <div class="robot-filters" id="glassesFilters"></div>
     <div class="robot-grid" id="glassesGrid"></div>
-  </div>
-</div>
-
-<!-- ==================== VIBE-CODED GAMES TAB ==================== -->
-<div class="tab-panel" id="tab-games">
-  <div class="info-page">
-    <h2 id="gamesTitle">Vibe-coded Games</h2>
-    <p class="sub" id="gamesSub">Juegos web hechos con IA que se juegan en el navegador.</p>
-    <div class="robot-filters" id="gamesFilters"></div>
-    <div class="robot-grid" id="gamesGrid"></div>
   </div>
 </div>
 
@@ -3322,11 +3311,10 @@ const i18n={
     footer:"* Estimated intelligence (0\u2013100), relative to state of the art in March 2026. Based on public benchmarks (AIME, SWE-bench, MMLU, HLE, ARC-AGI, GPQA), expert opinions, and market positioning. Diffusion models rated by generation quality and prompt adherence. Not absolute metrics.",
     cfoot:'<span><span style="color:#f472b6">\u25cf</span> closed &nbsp; <span style="color:#34d399">\u25cf</span> open &nbsp; <span style="background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700">\u2501\u2501</span> weighted trend</span><span style="color:var(--t-xghost)">|</span><span><span class="trend-line">t(x)</span> = \u03a3(intel\u00b3) / \u03a3(intel\u00b2) \u2014 window \u00b18%, weight = intel\u00b2, frontier dominates</span>',
     loc:"en-US",
-    tabs:{models:"AI Models",arc:"Benchmarks",meta:"Metaculus Forecasts",countdown:"Countdown",platforms:"Platforms",companies:"Companies",map:"Map",concepts:"RSI/AGI/ASI",robotics:"Robotics",glasses:"Smart Glasses",games:"Vibe-coded Games",pricing:"Pricing",api:"API",contact:"Contact",settings:"Settings"},
+    tabs:{models:"AI Models",arc:"Benchmarks",meta:"Metaculus Forecasts",countdown:"Countdown",platforms:"Platforms",companies:"Companies",map:"Map",concepts:"RSI/AGI/ASI",robotics:"Robotics",glasses:"Smart Glasses",pricing:"Pricing",api:"API",contact:"Contact",settings:"Settings"},
     settings:{title:"Settings",sub:"Choose how the site looks. Your choice is saved in this browser.",themeTitle:"Theme",modeTitle:"Mode",dark:"Dark",light:"Light",sizeTitle:"Text size",small:"Small",normal:"Normal",large:"Large",reset:"Reset to default",note:"Every theme has a dark and a light mode. The Light/Dark button in the header switches between them.",desc:{classic:"The original look: deep blue-black with blue accents.",aurora:"Violet night with neon green accents and glowing shadows.",solar:"Warm amber and sepia tones, softer corners.",terminal:"Phosphor green, all monospace, square corners, no shadows.",paper:"High contrast, larger text, minimal shadows.",ocean:"Deep teal blues with cyan accents and rounder corners."}},
     robotics:{title:"Robotics",sub:"Companies and models of humanoid robots, dexterous hands and relevant robotic platforms.",link:"→ Official page",all:"All",cats:{hands:"Hands",work:"Work humanoids",home:"Home & service",mobile:"Wheels & arms",legs:"Legs & locomotion",research:"Research & open-source",other:"Other"}},
     glasses:{title:"Smart Glasses",sub:"Smart and AR glasses: HUD, waveguide, on-device AI, AR display and productive wearables.",link:"→ Official page",all:"All",cats:{ar:"AR",mr:"MR",vr:"VR",display:"Virtual screen",hud:"AI with display (HUD)",camera:"AI with camera",audio:"Audio only"}},
-    games:{title:"Vibe-coded Games",sub:"Web games made with AI that you can play in the browser. The tag shows which model built each one.",play:"▶ Play",all:"All",by:"by",post:"Post"},
     pricing:{title:"AI Pricing",sub:"Unified view of token, image, video and audio costs across providers. Sorted from cheapest to most expensive within each category. Click a model name to open its official pricing page.",calc_title:"Cost calculator",calc_in:"Input tokens / call",calc_out:"Output tokens / call",calc_calls:"Calls per month",calc_help:"Estimate ranks LLMs only (per-1M-token models). Other categories (image/video/audio) shown below as-is.",cat_llm:"LLM / Reasoning",cat_embed:"Embeddings",cat_image:"Image generation",cat_video:"Video generation",cat_audio:"Audio / TTS / STT",verified:"verified",approx:"approx",per_image:"img",per_second:"sec",per_chars:"chars",per_minute:"min",plan_based:"plan-based — see provider page",disclaimer:"Prices in USD, last verified {date}. Rates change frequently — always confirm on the provider page (link on each card). Open-weight models marked free can be self-hosted (Ollama/vLLM) or run via aggregators like Together/Fireworks at the listed rates."},
     contact:{title:"Contact",sub:"Get in touch",ghDesc:"Source code, issues, and contributions.",emailDesc:"Questions, suggestions, or feedback."},
     platforms:{title:"Platforms, Tools & Aggregators",sub:"AI platforms, cloud providers, local tools, and coding agents",cloud:"Cloud — Providers / Chat",agg:"Cloud — Multi-Model Aggregators",media:"Cloud — Media / Generative",local:"Local — LLM Inference & GUI",code:"Local — Coding Agents / CLI",infra:"Infra — Deploy / Hosting",
@@ -3414,11 +3402,10 @@ const i18n={
     footer:"* Inteligencia estimada (0\u2013100), relativa al estado del arte en marzo 2026. Basado en benchmarks p\u00fablicos (AIME, SWE-bench, MMLU, HLE, ARC-AGI, GPQA), opiniones de expertos y posicionamiento de mercado. Modelos de difusi\u00f3n evaluados por calidad de generaci\u00f3n y adherencia a prompts. No son m\u00e9tricas absolutas.",
     cfoot:'<span><span style="color:#f472b6">\u25cf</span> closed &nbsp; <span style="color:#34d399">\u25cf</span> open &nbsp; <span style="background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700">\u2501\u2501</span> tendencia ponderada</span><span style="color:var(--t-xghost)">|</span><span><span class="trend-line">t(x)</span> = \u03a3(intel\u00b3) / \u03a3(intel\u00b2) \u2014 ventana \u00b18%, peso = intel\u00b2, frontier domina</span>',
     loc:"es-UY",
-    tabs:{models:"Modelos IA",arc:"Benchmarks",meta:"Pronósticos Metaculus",countdown:"Countdown",platforms:"Plataformas",companies:"Empresas",map:"Mapa",concepts:"RSI/AGI/ASI",robotics:"Robótica",glasses:"Smart Glasses",games:"Juegos vibecodeados",pricing:"Precios",api:"API",contact:"Contacto",settings:"Ajustes"},
+    tabs:{models:"Modelos IA",arc:"Benchmarks",meta:"Pronósticos Metaculus",countdown:"Countdown",platforms:"Plataformas",companies:"Empresas",map:"Mapa",concepts:"RSI/AGI/ASI",robotics:"Robótica",glasses:"Smart Glasses",pricing:"Precios",api:"API",contact:"Contacto",settings:"Ajustes"},
     settings:{title:"Ajustes",sub:"Eleg\u00ed c\u00f3mo se ve el sitio. Tu elecci\u00f3n queda guardada en este navegador.",themeTitle:"Tema",modeTitle:"Modo",dark:"Oscuro",light:"Claro",sizeTitle:"Tama\u00f1o de letra",small:"Chica",normal:"Normal",large:"Grande",reset:"Volver al predeterminado",note:"Cada tema tiene modo oscuro y modo claro. El bot\u00f3n Light/Dark del encabezado alterna entre los dos.",desc:{classic:"El aspecto original: azul casi negro con acentos azules.",aurora:"Noche violeta con acentos verde ne\u00f3n y sombras con brillo.",solar:"Tonos c\u00e1lidos \u00e1mbar y sepia, esquinas m\u00e1s suaves.",terminal:"Verde f\u00f3sforo, todo monoespaciado, esquinas rectas, sin sombras.",paper:"Alto contraste, letra m\u00e1s grande, sombras m\u00ednimas.",ocean:"Azules profundos con acentos cian y esquinas m\u00e1s redondeadas."}},
     robotics:{title:"Robótica",sub:"Empresas y modelos de robots humanoides, manos dextrasas y plataformas robóticas relevantes.",link:"→ Página oficial",all:"Todos",cats:{hands:"Manos",work:"Humanoides de trabajo",home:"Hogar y servicio",mobile:"Ruedas y brazos",legs:"Piernas y locomoción",research:"Investigación y open-source",other:"Otros"}},
     glasses:{title:"Smart Glasses",sub:"Lentes inteligentes y AR: HUD, waveguide, AI on-device, AR display y wearables productivos.",link:"→ Página oficial",all:"Todos",cats:{ar:"AR",mr:"MR",vr:"VR",display:"Pantalla virtual",hud:"IA con pantalla (HUD)",camera:"IA con cámara",audio:"Solo audio"}},
-    games:{title:"Juegos vibecodeados",sub:"Juegos web hechos con IA que se juegan en el navegador. La etiqueta indica qué modelo hizo cada uno.",play:"▶ Jugar",all:"Todos",by:"por",post:"Post"},
     pricing:{title:"Precios de IA",sub:"Vista unificada de costos de tokens, imagen, video y audio por proveedor. Ordenado de más barato a más caro dentro de cada categoría. Click en el nombre del modelo abre su página oficial de precios.",calc_title:"Calculadora de costos",calc_in:"Tokens entrada / llamada",calc_out:"Tokens salida / llamada",calc_calls:"Llamadas por mes",calc_help:"El ranking compara solo LLMs (precio por 1M tokens). Las otras categorías (imagen/video/audio) se muestran abajo tal cual.",cat_llm:"LLM / Razonamiento",cat_embed:"Embeddings",cat_image:"Generación de imagen",cat_video:"Generación de video",cat_audio:"Audio / TTS / STT",verified:"verificado",approx:"aprox",per_image:"img",per_second:"seg",per_chars:"caracteres",per_minute:"min",plan_based:"basado en plan — ver página del proveedor",disclaimer:"Precios en USD, última verificación {date}. Las tarifas cambian seguido — siempre confirmá en la página del proveedor (link en cada tarjeta). Los modelos open-weight marcados como free pueden auto-hostearse (Ollama/vLLM) o usarse vía agregadores como Together/Fireworks a los precios listados."},
     contact:{title:"Contacto",sub:"Ponete en contacto",ghDesc:"Código fuente, issues y contribuciones.",emailDesc:"Preguntas, sugerencias o feedback."},
     platforms:{title:"Plataformas, Herramientas y Agregadores",sub:"Plataformas de IA, proveedores cloud, herramientas locales y agentes de código",cloud:"Cloud — Proveedores / Chat",agg:"Cloud — Agregadores Multi-Modelo",media:"Cloud — Media / Generativa",local:"Local — Inferencia LLM y GUI",code:"Local — Agentes de Código / CLI",infra:"Infraestructura — Deploy / Hosting",
@@ -3506,11 +3493,10 @@ const i18n={
     footer:"* Intelig\u00eancia estimada (0\u2013100), relativa ao estado da arte em mar\u00e7o de 2026. Baseado em benchmarks p\u00fablicos (AIME, SWE-bench, MMLU, HLE, ARC-AGI, GPQA), opini\u00f5es de especialistas e posicionamento de mercado. Modelos de difus\u00e3o avaliados por qualidade de gera\u00e7\u00e3o e ader\u00eancia a prompts. N\u00e3o s\u00e3o m\u00e9tricas absolutas.",
     cfoot:'<span><span style="color:#f472b6">\u25cf</span> closed &nbsp; <span style="color:#34d399">\u25cf</span> open &nbsp; <span style="background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700">\u2501\u2501</span> tend\u00eancia ponderada</span><span style="color:var(--t-xghost)">|</span><span><span class="trend-line">t(x)</span> = \u03a3(intel\u00b3) / \u03a3(intel\u00b2) \u2014 janela \u00b18%, peso = intel\u00b2, frontier domina</span>',
     loc:"pt-BR",
-    tabs:{models:"Modelos IA",arc:"Benchmarks",meta:"Previsões Metaculus",countdown:"Countdown",platforms:"Plataformas",companies:"Empresas",map:"Mapa",concepts:"RSI/AGI/ASI",robotics:"Robótica",glasses:"Smart Glasses",games:"Jogos vibecodados",pricing:"Preços",api:"API",contact:"Contato",settings:"Configura\u00e7\u00f5es"},
+    tabs:{models:"Modelos IA",arc:"Benchmarks",meta:"Previsões Metaculus",countdown:"Countdown",platforms:"Plataformas",companies:"Empresas",map:"Mapa",concepts:"RSI/AGI/ASI",robotics:"Robótica",glasses:"Smart Glasses",pricing:"Preços",api:"API",contact:"Contato",settings:"Configura\u00e7\u00f5es"},
     settings:{title:"Configura\u00e7\u00f5es",sub:"Escolha a apar\u00eancia do site. Sua escolha fica salva neste navegador.",themeTitle:"Tema",modeTitle:"Modo",dark:"Escuro",light:"Claro",sizeTitle:"Tamanho do texto",small:"Pequeno",normal:"Normal",large:"Grande",reset:"Voltar ao padr\u00e3o",note:"Cada tema tem modo escuro e modo claro. O bot\u00e3o Light/Dark do cabe\u00e7alho alterna entre os dois.",desc:{classic:"O visual original: azul quase preto com detalhes azuis.",aurora:"Noite violeta com detalhes verde neon e sombras brilhantes.",solar:"Tons quentes de \u00e2mbar e s\u00e9pia, cantos mais suaves.",terminal:"Verde f\u00f3sforo, tudo monoespa\u00e7ado, cantos retos, sem sombras.",paper:"Alto contraste, texto maior, sombras m\u00ednimas.",ocean:"Azuis profundos com detalhes ciano e cantos mais arredondados."}},
     robotics:{title:"Robótica",sub:"Empresas e modelos de robôs humanoides, mãos destras e plataformas robóticas relevantes.",link:"→ Página oficial",all:"Todos",cats:{hands:"Mãos",work:"Humanoides de trabalho",home:"Casa e serviço",mobile:"Rodas e braços",legs:"Pernas e locomoção",research:"Pesquisa e open-source",other:"Outros"}},
     glasses:{title:"Smart Glasses",sub:"Óculos inteligentes e AR: HUD, waveguide, IA on-device, AR display e wearables produtivos.",link:"→ Página oficial",all:"Todos",cats:{ar:"AR",mr:"MR",vr:"VR",display:"Tela virtual",hud:"IA com tela (HUD)",camera:"IA com câmera",audio:"Só áudio"}},
-    games:{title:"Jogos vibecodados",sub:"Jogos web feitos com IA para jogar no navegador. A etiqueta mostra qual modelo fez cada um.",play:"▶ Jogar",all:"Todos",by:"por",post:"Post"},
     pricing:{title:"Preços de IA",sub:"Visão unificada de custos de tokens, imagem, vídeo e áudio por provedor. Ordenado do mais barato ao mais caro em cada categoria. Clique no nome do modelo para abrir sua página oficial de preços.",calc_title:"Calculadora de custos",calc_in:"Tokens entrada / chamada",calc_out:"Tokens saída / chamada",calc_calls:"Chamadas por mês",calc_help:"O ranking compara apenas LLMs (preço por 1M tokens). As outras categorias (imagem/vídeo/áudio) aparecem abaixo como estão.",cat_llm:"LLM / Raciocínio",cat_embed:"Embeddings",cat_image:"Geração de imagem",cat_video:"Geração de vídeo",cat_audio:"Áudio / TTS / STT",verified:"verificado",approx:"aprox",per_image:"img",per_second:"seg",per_chars:"caracteres",per_minute:"min",plan_based:"baseado em plano — veja a página do provedor",disclaimer:"Preços em USD, última verificação {date}. As tarifas mudam frequentemente — sempre confirme na página do provedor (link em cada cartão). Modelos open-weight marcados como free podem ser auto-hospedados (Ollama/vLLM) ou usados via agregadores como Together/Fireworks aos preços listados."},
     contact:{title:"Contato",sub:"Entre em contato",ghDesc:"Código fonte, issues e contribuições.",emailDesc:"Perguntas, sugestões ou feedback."},
     platforms:{title:"Plataformas, Ferramentas e Agregadores",sub:"Plataformas de IA, provedores cloud, ferramentas locais e agentes de código",cloud:"Cloud — Provedores / Chat",agg:"Cloud — Agregadores Multi-Modelo",media:"Cloud — Mídia / Generativa",local:"Local — Inferência LLM e GUI",code:"Local — Agentes de Código / CLI",infra:"Infraestrutura — Deploy / Hosting",
@@ -5747,42 +5733,6 @@ const smartGlassesData=[
   {cat:"vr",name:"Meta VR Glasses",company:"Meta",domain:"meta.com",type:{en:"Tethered VR glasses",es:"Lentes VR con cable",pt:"Óculos VR com cabo"},desc:{en:"100 g VR glasses with 5K micro-OLED display, 37 pixels per degree, hand and eye controls, Meta AI and Snapdragon Reality Elite puck; up to 3 h media playback. Announced Sep 23, 2026; US$1,299.99, spring 2027.",es:"Lentes VR de 100 g con pantalla micro-OLED 5K, 37 píxeles por grado, control ocular y manual, Meta AI y módulo Snapdragon Reality Elite; hasta 3 h de video. Anunciados el 23/09/2026; USD 1.299,99, primavera boreal 2027.",pt:"Óculos VR de 100 g com tela micro-OLED 5K, 37 pixels por grau, controle ocular e manual, Meta AI e módulo Snapdragon Reality Elite; até 3 h de vídeo. Anunciados em 23/09/2026; US$ 1.299,99, primavera de 2027 no hemisfério norte."},url:"https://about.fb.com/news/2026/09/introducing-meta-vr-glasses-3d-movies-immersive-live-sports-100-grams/",img:"https://about.fb.com/wp-content/uploads/2026/09/Introducing-Meta-VR-Glasses_-A-Cinema-Courtside-Seat-and-Workspace-in-Just-100-GramsIntroducing-Meta-VR-Glasses_-A-Cinema-Courtside-Seat-and-Workspace-in-Just-100-Grams_social.jpg?w=1200"},
   {cat:"camera",name:"Qwen Glasses N1",company:"Alibaba",domain:"qwen.ai",type:{en:"AI camera glasses (N1 / N1 Pro)",es:"Lentes IA con cámara (N1 / N1 Pro)",pt:"Óculos de IA com câmera (N1 / N1 Pro)"},desc:{en:"Qwen-powered AI glasses unveiled at Alibaba's 2026 Apsara Conference: 50MP first-person camera, translation, note-taking and shopping; the N1 Pro adds eye tracking. Pre-orders from Sept 22, 2026 and China sales from Oct 13.",es:"Lentes de IA con asistente Qwen presentados en la Apsara Conference 2026 de Alibaba: cámara de 50 MP en primera persona, traducción, notas y compras; el N1 Pro suma seguimiento ocular. Preventa desde el 22/09/2026 y venta en China desde el 13/10.",pt:"Óculos de IA com assistente Qwen apresentados na Apsara Conference 2026 da Alibaba: câmera de 50 MP em primeira pessoa, tradução, anotações e compras; o N1 Pro adiciona rastreamento ocular. Pré-venda desde 22/09/2026 e vendas na China desde 13/10."},url:"https://www.alibabacloud.com/blog/alibaba-unveils-agentic-computer-ai-wearables-and-more-at-2026-apsara-conference_603599",img:"https://alizila.oss-us-west-1.aliyuncs.com/uploads/2026/09/Qwen-Glasses-N1-Series-and-Qwen-Clip.jpg"},
 ];
-// Tab Juegos vibecodeados (04/12/2026, pedido de Bruno msgs 12034-12039): juegos web
-// hechos con IA. Solo entran los que el autor dice que hizo con un modelo; los hechos a
-// mano por estudios (Messenger de abeto, bruno-simon.com) quedan en Notion, no acá.
-// model = modelo que lo generó (es la etiqueta y el filtro).
-const vibeGamesData=[
-  {name:"Number Five Over the Valley",model:"MiniMax M4",author:"Nyxera",date:"2026-12-03",url:"https://cat-over-the-valley.vercel.app/",post:"https://x.com/Nyxera0x/status/2128490792872292373",img:"https://cat-over-the-valley.vercel.app/cover.jpg",desc:{en:"A cat flies a red biplane through a valley: past a waterfall, through red gates on a lake and down a village street under a castle, catching golden bells. Built with early access to MiniMax M4.",es:"Un gato pilotea un biplano rojo por un valle: pasa una cascada, portones rojos en un lago y una calle de pueblo bajo un castillo, juntando campanas doradas. Hecho con acceso anticipado a MiniMax M4.",pt:"Um gato pilota um biplano vermelho por um vale: passa por uma cachoeira, portões vermelhos num lago e uma rua de vila sob um castelo, pegando sinos dourados. Feito com acesso antecipado ao MiniMax M4."}}
-];
-const GAME_COLORS=['#f472b6','#60a5fa','#34d399','#fbbf24','#a78bfa','#f97316','#94a3b8'];
-let gamesFilter='all';
-function setGamesFilter(k){gamesFilter=k;renderGamesTab();}
-function renderGamesTab(){
-  const grid=document.getElementById('gamesGrid');
-  if(!grid)return;
-  const gt=t('games')||{};
-  const models=[...new Set(vibeGamesData.map(g=>g.model))].sort();
-  const colorOf=m=>GAME_COLORS[models.indexOf(m)%GAME_COLORS.length];
-  const bar=document.getElementById('gamesFilters');
-  if(bar){
-    const btn=(k,label,n,color)=>`<button class="${gamesFilter===k?'active':''}" style="--rc:${color}" onclick="setGamesFilter('${k.replace(/'/g,"\\'")}')">${label}<span class="n">${n}</span></button>`;
-    bar.innerHTML=btn('all',gt.all||'All',vibeGamesData.length,'#e2e8f0')+models.map(m=>btn(m,'🤖 '+m,vibeGamesData.filter(g=>g.model===m).length,colorOf(m))).join('');
-  }
-  const list=(gamesFilter==='all'?vibeGamesData:vibeGamesData.filter(g=>g.model===gamesFilter)).slice().sort((a,b)=>b.date.localeCompare(a.date));
-  grid.innerHTML=list.map(g=>{
-    const de=g.desc[currentLang]||g.desc.es||g.desc.en;
-    return `<div class="robot-card">
-      <div class="thumb">${g.img?`<img src="${g.img}" alt="${g.name}" onerror="this.style.display='none';this.parentNode.querySelector('.fallback').style.display='flex'">`:''}<div class="fallback" style="display:${g.img?'none':'flex'}">🕹️</div></div>
-      <div class="body">
-        <h3>${g.name}</h3>
-        <span class="robot-tag" style="--rc:${colorOf(g.model)}">🤖 ${g.model}</span>
-        <div class="company">${gt.by||'by'} ${g.author} · ${g.date}</div>
-        <div class="desc">${de}</div>
-        <div style="display:flex;gap:16px;flex-wrap:wrap"><a class="link" href="${g.url}" target="_blank" rel="noopener">${gt.play||'▶ Play'}</a>${g.post?`<a class="link" href="${g.post}" target="_blank" rel="noopener">${gt.post||'Post'} ↗</a>`:''}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
 // Categorías de la tab Smart Glasses (25/10/2026, pedido de Bruno msg 9721), mismo
 // esquema que Robótica. Cada entrada de smartGlassesData lleva cat (agi-smoke.js lo exige).
 const GLASS_CATS=[
@@ -5970,13 +5920,11 @@ function applyLang(){
   if(typeof renderConceptsTab==='function')renderConceptsTab();
   const robBtn=document.querySelector('[data-tab="tab-robotics"]');if(robBtn)robBtn.textContent=tabs.robotics||'Robotics';
   const glBtn=document.querySelector('[data-tab="tab-glasses"]');if(glBtn)glBtn.textContent=tabs.glasses||'Smart Glasses';
-  const gaBtn=document.querySelector('[data-tab="tab-games"]');if(gaBtn)gaBtn.textContent=tabs.games||'Vibe-coded Games';
-  const gaTit=document.getElementById('gamesTitle');const gaSub=document.getElementById('gamesSub');const gaT=t('games');if(gaTit&&gaT)gaTit.textContent=gaT.title;if(gaSub&&gaT)gaSub.textContent=gaT.sub;
   const rTit=document.getElementById('roboticsTitle');const rSub=document.getElementById('roboticsSub');const rT=t('robotics');if(rTit&&rT)rTit.textContent=rT.title;if(rSub&&rT)rSub.textContent=rT.sub;
   const gTit=document.getElementById('glassesTitle');const gSub=document.getElementById('glassesSub');const gT=t('glasses');if(gTit&&gT)gTit.textContent=gT.title;if(gSub&&gT)gSub.textContent=gT.sub;
   const mapTxt={en:{t:"🗺️ AI Labs Map",s:"Heatmap by country based on number of AI labs. Click a country to see its companies in balloons with arrows."},es:{t:"🗺️ Mapa de Labs de IA",s:"Mapa de calor por país según cantidad de labs de IA. Hacé click en un país para ver sus empresas en globos con flechas."},pt:{t:"🗺️ Mapa de Labs de IA",s:"Mapa de calor por país conforme a quantidade de labs de IA. Clique num país para ver suas empresas em balões com setas."}}[currentLang]||null;
   const mTit=document.getElementById('mapTitle');const mSub=document.getElementById('mapSub');if(mTit&&mapTxt)mTit.textContent=mapTxt.t;if(mSub&&mapTxt)mSub.textContent=mapTxt.s;
-  renderRoboticsTab();renderGlassesTab();renderGamesTab();
+  renderRoboticsTab();renderGlassesTab();
   const pricingBtn=document.querySelector('[data-tab="tab-pricing"]');if(pricingBtn)pricingBtn.textContent=tabs.pricing||'Pricing';
   document.querySelector('[data-tab="tab-api"]').textContent=tabs.api||'API';
   document.querySelector('[data-tab="tab-contact"]').textContent=tabs.contact||'Contact';
@@ -6017,7 +5965,6 @@ function applyLang(){
   renderCompaniesTab();
   renderRoboticsTab();
   renderGlassesTab();
-  renderGamesTab();
   renderPricingTab();
   renderApiTab();
   renderSettingsTab();
