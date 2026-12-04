@@ -2009,6 +2009,9 @@ const models = [
 {name:"Gemini 4 Live",date:"2026-12-02",company:"Google",open:false,intelligence:50,type:"Speech-to-speech model",cat:"audio"},
 {name:"Gemini 4 Live Translate",date:"2026-12-02",company:"Google",open:false,intelligence:30,type:"Live speech translation",cat:"audio"},
 {name:"Truffle¹",date:"2026-11-30",company:"Truffle",open:false,intelligence:1,type:"Personal AI computer",cat:"hardware"},
+{name:"Qwen4-35B-A3B",date:"2026-12-03",company:"Alibaba",open:true,intelligence:42,type:"Open MoE LLM (35B-A3B)",cat:"llm"},
+{name:"Molmo 3",date:"2026-12-03",company:"AI2",open:true,intelligence:14,type:"Open VLM (4B/8B, video, 3D)",cat:"multi"},
+{name:"MiniMax M4",date:"2026-12-04",company:"MiniMax",open:false,intelligence:58,type:"Multimodal MoE (2.74T-A66B)",cat:"multi"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3039,6 +3042,9 @@ const modelUrls={
 "Gemini 4 Live":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
 "Gemini 4 Live Translate":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
 "Truffle¹":"https://truffle.net/",
+"Qwen4-35B-A3B":"https://huggingface.co/Qwen/Qwen4-35B-A3B",
+"Molmo 3":"https://allenai.org/blog/molmo3",
+"MiniMax M4":"https://www.minimax.io/blog/m4",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
