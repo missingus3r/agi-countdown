@@ -2012,6 +2012,14 @@ const models = [
 {name:"Qwen4-35B-A3B",date:"2026-12-03",company:"Alibaba",open:true,intelligence:42,type:"Open MoE LLM (35B-A3B)",cat:"llm"},
 {name:"Molmo 3",date:"2026-12-03",company:"AI2",open:true,intelligence:14,type:"Open VLM (4B/8B, video, 3D)",cat:"multi"},
 {name:"MiniMax M4",date:"2026-12-04",company:"MiniMax",open:false,intelligence:58,type:"Multimodal MoE (2.74T-A66B)",cat:"multi"},
+{name:"Olmicro",date:"2026-11-30",company:"AI2",open:true,intelligence:8,type:"Open small LMs (275M-2.7B)",cat:"llm"},
+{name:"Seed Audio 1.5",date:"2026-11-30",company:"ByteDance",open:false,intelligence:28,type:"Audio gen (multitrack, dubbing)",cat:"audio"},
+{name:"DR Tulu 2",date:"2026-12-01",company:"AI2",open:true,intelligence:13,type:"Open deep research agent (4B)",cat:"llm"},
+{name:"MolmoWeb 2",date:"2026-12-02",company:"AI2",open:true,intelligence:17,type:"Open web agent (4B-27B)",cat:"multi"},
+{name:"FLUX 3.1 Image",date:"2026-12-03",company:"Black Forest Labs",open:false,intelligence:28,type:"Diffusion (4K, fast/quality)",cat:"image"},
+{name:"MAI-Transcribe-2.5",date:"2026-12-03",company:"Microsoft",open:false,intelligence:34,type:"ASR (65 langs, diarization)",cat:"audio"},
+{name:"Sico-GUI",date:"2026-12-04",company:"Microsoft",open:true,intelligence:14,type:"Open GUI agent (0.8B-9B)",cat:"multi"},
+{name:"FLUNG 8B",date:"2026-12-04",company:"Black Forest Labs",open:true,intelligence:8,type:"Language flow model (8B)",cat:"llm"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3045,6 +3053,14 @@ const modelUrls={
 "Qwen4-35B-A3B":"https://huggingface.co/Qwen/Qwen4-35B-A3B",
 "Molmo 3":"https://allenai.org/blog/molmo3",
 "MiniMax M4":"https://www.minimax.io/blog/m4",
+"Olmicro":"https://allenai.org/blog/olmicro",
+"Seed Audio 1.5":"https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+"DR Tulu 2":"https://allenai.org/blog/dr-tulu2",
+"MolmoWeb 2":"https://allenai.org/blog/molmoweb2",
+"FLUX 3.1 Image":"https://bfl.ai/blog/flux-3-1",
+"MAI-Transcribe-2.5":"https://microsoft.ai/news/mai-transcribe-2-5/",
+"Sico-GUI":"https://huggingface.co/microsoft/Sico-GUI-9B",
+"FLUNG 8B":"https://huggingface.co/black-forest-labs/flung-8b",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
@@ -5077,6 +5093,7 @@ const companyMeta = {
   "Nex-AGI":{d:"nex-agi.com",u:"https://nex-agi.com"},
   "Perceptron AI":{d:"perceptron.inc",u:"https://www.perceptron.inc"},
   "Sunday Robotics":{d:"sunday.ai",u:"https://www.sunday.ai"},
+"Pico (ByteDance)":{d:"picoxr.com",u:"https://www.picoxr.com/"},
   "Thinking Machines":{d:"thinkingmachines.ai",u:"https://thinkingmachines.ai"},
   "Thinking Machines Lab":{d:"thinkingmachines.ai",u:"https://thinkingmachines.ai"},
   "THUNLP/OpenBMB":{d:"openbmb.cn",u:"https://www.openbmb.cn"},
@@ -5731,6 +5748,7 @@ const smartGlassesData=[
   {cat:"camera",name:"Ray-Ban Meta (Gen 3)",company:"Meta",domain:"meta.com",type:{en:"AI camera glasses",es:"Lentes IA con cámara",pt:"Óculos IA com câmera"},desc:{en:"Available from Sep 23, 2026, starting at US$449. Slimmer frame, 9 h battery, six-microphone array, 12 MP camera and 3K video; Aviator, Zena and Wayfarer styles.",es:"Disponibles desde el 23/09/2026 desde USD 449. Marco más delgado, 9 h de batería, seis micrófonos, cámara de 12 MP y video 3K; estilos Aviator, Zena y Wayfarer.",pt:"Disponíveis desde 23/09/2026 a partir de US$ 449. Armação mais fina, 9 h de bateria, seis microfones, câmera de 12 MP e vídeo 3K; estilos Aviator, Zena e Wayfarer."},url:"https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",img:"https://about.fb.com/wp-content/uploads/2026/09/Introducing-Ray-Ban-Meta-Audio-and-More-AI-Glasses-Styles_Header.jpg?w=1200"},
   {cat:"audio",name:"VONDER Intelligent Eyewear",company:"VONDER",domain:"vonder.ai",type:{en:"Audio AI glasses",es:"Lentes IA de audio",pt:"Óculos IA de áudio"},desc:{en:"Six prescription-ready acetate styles with open-ear audio and a personal memory graph; no camera or display. About 30 g and 16 h battery. Announced Sep 22, 2026; preorders Sep 28 from US$299, shipping November.",es:"Seis estilos de acetato aptos para receta, con audio abierto y memoria personal; sin cámara ni pantalla. Unos 30 g y 16 h de batería. Anunciados el 22/09/2026; reservas el 28/09 desde USD 299 y entregas en noviembre.",pt:"Seis estilos de acetato compatíveis com prescrição, áudio aberto e memória pessoal; sem câmera nem tela. Cerca de 30 g e 16 h de bateria. Anunciados em 22/09/2026; pré-venda em 28/09 desde US$ 299 e entregas em novembro."},url:"https://www.vonder.ai/",img:"https://images.prismic.io/vonder/B0a8x-YzUzNkW7XY_VONDER-SocialShare.jpg?auto=format%2Ccompress&w=2400&h=1260"},
   {cat:"vr",name:"Meta VR Glasses",company:"Meta",domain:"meta.com",type:{en:"Tethered VR glasses",es:"Lentes VR con cable",pt:"Óculos VR com cabo"},desc:{en:"100 g VR glasses with 5K micro-OLED display, 37 pixels per degree, hand and eye controls, Meta AI and Snapdragon Reality Elite puck; up to 3 h media playback. Announced Sep 23, 2026; US$1,299.99, spring 2027.",es:"Lentes VR de 100 g con pantalla micro-OLED 5K, 37 píxeles por grado, control ocular y manual, Meta AI y módulo Snapdragon Reality Elite; hasta 3 h de video. Anunciados el 23/09/2026; USD 1.299,99, primavera boreal 2027.",pt:"Óculos VR de 100 g com tela micro-OLED 5K, 37 pixels por grau, controle ocular e manual, Meta AI e módulo Snapdragon Reality Elite; até 3 h de vídeo. Anunciados em 23/09/2026; US$ 1.299,99, primavera de 2027 no hemisfério norte."},url:"https://about.fb.com/news/2026/09/introducing-meta-vr-glasses-3d-movies-immersive-live-sports-100-grams/",img:"https://about.fb.com/wp-content/uploads/2026/09/Introducing-Meta-VR-Glasses_-A-Cinema-Courtside-Seat-and-Workspace-in-Just-100-GramsIntroducing-Meta-VR-Glasses_-A-Cinema-Courtside-Seat-and-Workspace-in-Just-100-Grams_social.jpg?w=1200"},
+  {cat:"mr",name:"Pico Space Pro",company:"Pico (ByteDance)",domain:"picoxr.com",type:{en:"MR headset · micro-OLED · 3875 PPI",es:"Visor MR · micro-OLED · 3875 PPI",pt:"Headset MR · micro-OLED · 3875 PPI"},desc:{en:"Pico's premium mixed-reality headset, launched in China on 2026-12-02. Dual 1.35-inch micro-OLED panels (3840x3552 per eye), 105x85 deg FoV, pancake lenses, eye/face/hand tracking and depth sensor. 16 GB RAM, 264 g headset plus 390 g external compute puck. From 16,000 RMB; overseas launch expected early 2027.",es:"Visor de realidad mixta premium de Pico, lanzado en China el 2026-12-02. Dos paneles micro-OLED de 1,35 pulgadas (3840x3552 por ojo), FoV de 105x85 grados, lentes pancake, seguimiento de ojos, cara y manos y sensor de profundidad. 16 GB de RAM, visor de 264 g más puck de cómputo externo de 390 g. Desde 16.000 RMB; lanzamiento internacional previsto para principios de 2027.",pt:"Headset de realidade mista premium da Pico, lançado na China em 2026-12-02. Dois painéis micro-OLED de 1,35 polegada (3840x3552 por olho), FoV de 105x85 graus, lentes pancake, rastreamento de olhos, rosto e mãos e sensor de profundidade. 16 GB de RAM, headset de 264 g mais puck de computação externo de 390 g. A partir de 16.000 RMB; lançamento internacional previsto para o início de 2027."},url:"https://www.picoxr.com/cn/products/pico-space-pro",img:""},
   {cat:"camera",name:"Qwen Glasses N1",company:"Alibaba",domain:"qwen.ai",type:{en:"AI camera glasses (N1 / N1 Pro)",es:"Lentes IA con cámara (N1 / N1 Pro)",pt:"Óculos de IA com câmera (N1 / N1 Pro)"},desc:{en:"Qwen-powered AI glasses unveiled at Alibaba's 2026 Apsara Conference: 50MP first-person camera, translation, note-taking and shopping; the N1 Pro adds eye tracking. Pre-orders from Sept 22, 2026 and China sales from Oct 13.",es:"Lentes de IA con asistente Qwen presentados en la Apsara Conference 2026 de Alibaba: cámara de 50 MP en primera persona, traducción, notas y compras; el N1 Pro suma seguimiento ocular. Preventa desde el 22/09/2026 y venta en China desde el 13/10.",pt:"Óculos de IA com assistente Qwen apresentados na Apsara Conference 2026 da Alibaba: câmera de 50 MP em primeira pessoa, tradução, anotações e compras; o N1 Pro adiciona rastreamento ocular. Pré-venda desde 22/09/2026 e vendas na China desde 13/10."},url:"https://www.alibabacloud.com/blog/alibaba-unveils-agentic-computer-ai-wearables-and-more-at-2026-apsara-conference_603599",img:"https://alizila.oss-us-west-1.aliyuncs.com/uploads/2026/09/Qwen-Glasses-N1-Series-and-Qwen-Clip.jpg"},
 ];
 // Categorías de la tab Smart Glasses (25/10/2026, pedido de Bruno msg 9721), mismo
