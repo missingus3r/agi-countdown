@@ -2024,6 +2024,7 @@ const models = [
 {name:"Ternary Bonsai 2 4B",date:"2026-10-15",company:"PrismML",open:true,intelligence:5,type:"LLM (ternary, 4B)",cat:"llm"},
 {name:"Ternary Bonsai 2 2B",date:"2026-10-15",company:"PrismML",open:true,intelligence:3,type:"LLM (ternary, 2B)",cat:"llm"},
 {name:"Ternary Bonsai 2.5 27B",date:"2026-11-24",company:"PrismML",open:true,intelligence:35,type:"Multimodal (ternary, 27B)",cat:"multi"},
+{name:"MiniCPM5-15B-A2.5B",date:"2026-11-18",company:"OpenBMB",open:true,intelligence:30,type:"MoE LLM (15B-A2.5B, on-device)",cat:"llm"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3069,6 +3070,7 @@ const modelUrls={
 "Ternary Bonsai 2 4B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf",
 "Ternary Bonsai 2 2B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf",
 "Ternary Bonsai 2.5 27B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+"MiniCPM5-15B-A2.5B":"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
