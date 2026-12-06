@@ -2020,6 +2020,10 @@ const models = [
 {name:"MAI-Transcribe-2.5",date:"2026-12-03",company:"Microsoft",open:false,intelligence:34,type:"ASR (65 langs, diarization)",cat:"audio"},
 {name:"Sico-GUI",date:"2026-12-04",company:"Microsoft",open:true,intelligence:14,type:"Open GUI agent (0.8B-9B)",cat:"multi"},
 {name:"FLUNG 8B",date:"2026-12-04",company:"Black Forest Labs",open:true,intelligence:8,type:"Language flow model (8B)",cat:"llm"},
+{name:"Ternary Bonsai 2 9B",date:"2026-10-15",company:"PrismML",open:true,intelligence:7,type:"LLM (ternary, 9B)",cat:"llm"},
+{name:"Ternary Bonsai 2 4B",date:"2026-10-15",company:"PrismML",open:true,intelligence:5,type:"LLM (ternary, 4B)",cat:"llm"},
+{name:"Ternary Bonsai 2 2B",date:"2026-10-15",company:"PrismML",open:true,intelligence:3,type:"LLM (ternary, 2B)",cat:"llm"},
+{name:"Ternary Bonsai 2.5 27B",date:"2026-11-24",company:"PrismML",open:true,intelligence:35,type:"Multimodal (ternary, 27B)",cat:"multi"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3061,6 +3065,10 @@ const modelUrls={
 "MAI-Transcribe-2.5":"https://microsoft.ai/news/mai-transcribe-2-5/",
 "Sico-GUI":"https://huggingface.co/microsoft/Sico-GUI-9B",
 "FLUNG 8B":"https://huggingface.co/black-forest-labs/flung-8b",
+"Ternary Bonsai 2 9B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+"Ternary Bonsai 2 4B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf",
+"Ternary Bonsai 2 2B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf",
+"Ternary Bonsai 2.5 27B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
