@@ -2027,6 +2027,7 @@ const models = [
 {name:"MiniCPM5-15B-A2.5B",date:"2026-11-18",company:"OpenBMB",open:true,intelligence:30,type:"MoE LLM (15B-A2.5B, on-device)",cat:"llm"},
 {name:"Fish Audio S3 Pro",date:"2026-12-02",company:"Fish Audio",open:false,intelligence:38,type:"TTS (voice agents)",cat:"audio"},
 {name:"Ling-3.2-flash",date:"2026-12-07",company:"inclusionAI (Ant)",open:true,intelligence:45,type:"MoE multimodal (open, MIT)",cat:"multi"},
+{name:"Mistral Crash Dynamics",date:"2026-12-03",company:"Mistral AI",open:false,intelligence:12,type:"Physics foundation model",cat:"world"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3075,6 +3076,7 @@ const modelUrls={
 "MiniCPM5-15B-A2.5B":"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
 "Fish Audio S3 Pro":"https://fish.audio/blog/fish-audio-s3-pro/",
 "Ling-3.2-flash":"https://huggingface.co/inclusionAI/Ling-3.2-flash",
+"Mistral Crash Dynamics":"https://mistral.ai/news/mistral-crash-dynamics",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
