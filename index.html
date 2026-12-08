@@ -4083,17 +4083,17 @@ function render(){
 // Sources: https://arcprize.org/leaderboard (ARC Prize Verified, semi-private eval) + Kaggle 2026 public leaderboards.
 // Scores are numbers (percent); costs are display strings. ARC-AGI-3 costs are total run cost, not per task.
 const arcData={
-  updated:"2026-11-18",
+  updated:"2026-12-08",
   a1:{top:"GPT-6.1 Sol (High)",topShort:"GPT-6.1 Sol",score:98.5,cost:"$0.059/task",others:[["Gemini 4 Argon (Medium)",98.5,"$0.065/task"],["GPT-6.1 Sol (XHigh)",98.5,"$0.074/task"]]},
-  a2:{top:"GPT-6.2 Astra",score:95.8,cost:"—",others:[["GPT-6 Astra, Max",95.0,"$1.12/task"],["GPT-6.1 Sol (Max)",94.2,"$0.254/task"],["Gemini 4 Carbon",94.2,"—"]],kaggle:["Tufa Labs",88.06]},
-  a3:{pa:{top:"GPT-6.2 Astra",score:100.0,cost:"—"},std:{top:"Claude Fable 5.2",score:81.2,cost:"—"},others:[["GPT-6.2 Astra · Standard",70.3,"—"],["Gemini 4 Carbon · Standard",65.1,"—"]],kaggle:["Yi-Chia Chen",75.56]}
+  a2:{top:"GPT-6.2 Astra",score:95.8,cost:"—",others:[["GPT-6 Astra, Max",95.0,"$1.12/task"],["GPT-6.1 Sol (Max)",94.2,"$0.254/task"],["Gemini 4 Carbon",94.2,"—"]],kaggle:["Yi-Chia Chen @ Fields Model",91.25]},
+  a3:{pa:{top:"GPT-6.2 Astra",score:100.0,cost:"—"},std:{top:"Claude Fable 5.2",score:81.2,cost:"—"},others:[["Tufa Labs · Standard",72.6,"—"],["GPT-6.2 Astra · Standard",70.3,"—"]],kaggle:["Tufa Labs",72.56]}
 };
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-04",
+  checked:"2026-12-08",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-03",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-04",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
      top:[["Claude Fable 5.2",70.06,"%"],["Claude Sonnet 5.5",69.45,"%"],["Gemini 4 Neon",69.23,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
