@@ -2026,6 +2026,7 @@ const models = [
 {name:"Ternary Bonsai 2.5 27B",date:"2026-11-24",company:"PrismML",open:true,intelligence:35,type:"Multimodal (ternary, 27B)",cat:"multi"},
 {name:"MiniCPM5-15B-A2.5B",date:"2026-11-18",company:"OpenBMB",open:true,intelligence:30,type:"MoE LLM (15B-A2.5B, on-device)",cat:"llm"},
 {name:"Fish Audio S3 Pro",date:"2026-12-02",company:"Fish Audio",open:false,intelligence:38,type:"TTS (voice agents)",cat:"audio"},
+{name:"Ling-3.2-flash",date:"2026-12-07",company:"inclusionAI (Ant)",open:true,intelligence:45,type:"MoE multimodal (open, MIT)",cat:"multi"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3073,6 +3074,7 @@ const modelUrls={
 "Ternary Bonsai 2.5 27B":"https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
 "MiniCPM5-15B-A2.5B":"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
 "Fish Audio S3 Pro":"https://fish.audio/blog/fish-audio-s3-pro/",
+"Ling-3.2-flash":"https://huggingface.co/inclusionAI/Ling-3.2-flash",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
@@ -5392,7 +5394,7 @@ curl -s '${base}?api=v1/stats' | sed -n 's/.*&lt;pre[^&gt;]*&gt;//;s/&lt;\\/pre&
 // --- Pricing data (USD, verified May 2026 where possible) ---
 // units: per_1m_tokens (LLM/embed) | per_image | per_second | per_1k_chars | plan
 // verified: true = source page checked recently; false = approximate / well-known rate
-const PRICING_VERIFIED="2026-11-26"; // refreshed by the research-daily cron (§5 a5) every 3 days
+const PRICING_VERIFIED="2026-12-08"; // refreshed by the research-daily cron (§5 a5) every 3 days
 const pricingData=[
   {name:"GPT-6.1 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-sol",note:"Cached input $0.10/1M; standard short context",verified:true},
   {name:"GPT-6.1 Terra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:1,output:5,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-terra",note:"Cached input $0.05/1M; >272K input 2x in / 1.5x out",verified:true},
@@ -5424,7 +5426,7 @@ const pricingData=[
   {name:"GPT-6 Astra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:10,output:50,free:false,url:"https://platform.openai.com/docs/pricing",note:"Cached $1; Fast mode 2x ($20/$75); Trusted Access rollout",verified:true},
   {name:"GPT-6 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://platform.openai.com/docs/pricing",note:"Cached $0.20",verified:true},
   {name:"GPT-6 Luna",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:0.1,output:0.5,free:false,url:"https://platform.openai.com/docs/pricing",note:"Standard short context; long context $0.20/$0.75",verified:true},
-  {name:"GPT-5.6 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://platform.openai.com/docs/pricing",note:"Promo through Nov 30, 2026; cached $0.40",verified:true},
+  {name:"GPT-5.6 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:5,output:30,free:false,url:"https://developers.openai.com/api/docs/models/gpt-5.6-sol",note:"Cached input $0.50/1M",verified:true},
    {name:"GPT-6.2 Astra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:8,output:40,free:false,url:"https://platform.openai.com/docs/pricing",note:"Cached $0.40; long context $16/$60",verified:true},
    {name:"GPT-6.2 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://platform.openai.com/docs/pricing",note:"Cached $0.10; long context $4/$15",verified:true},
   {name:"GPT-5.6 Terra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:12,free:false,url:"https://developers.openai.com/api/docs/models/gpt-5.6-terra",note:"Cached $0.20",verified:true},
@@ -5448,8 +5450,8 @@ const pricingData=[
   {name:"Gemini 3 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.5,output:3,free:true,free_note:"Legacy Flash model: flat $0.50 in (texto/imagen/video), $1.00 audio in, $3.00 out. Cached $0.05 / $0.10 audio. Sin promo ni fecha de vencimiento en la pagina",url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Flat rate, no promo listed",verified:true},
   {name:"Gemini 3.1 Flash-Lite",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.25,output:1.50,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",verified:true},
   {name:"Gemini 3.5 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:1.50,output:9,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Not on current pricing page",verified:false},
-  {name:"Gemini 4 Argon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Through Nov 30, 2026; from Dec 1: $4/$20 (output includes thinking tokens)",verified:true},
-  {name:"Gemini 4 Carbon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Through Nov 30, 2026; from Dec 1: $4/$20 (output includes thinking tokens); cached $0.10 -> $0.20; not on free tier",verified:true},
+  {name:"Gemini 4 Argon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://aistudio.google.com/docs/pricing",note:"Deprecated: from Dec 15, 2026 requests route to Gemini 4 Carbon",verified:true},
+  {name:"Gemini 4 Carbon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://aistudio.google.com/docs/pricing",note:"Output includes thinking tokens; caching $0.20/1M",verified:true},
    {name:"Gemini 4 Neon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:3,output:15,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Cached $0.15 (implicit caching only); output includes thinking tokens; not on free tier; 1M ctx",verified:true},
    {name:"Gemini 4 Hydrogen",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:1.5,output:7.5,free:true,free_url:"https://ai.google.dev/gemini-api/docs/pricing",url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Cached $0.075; free tier available (data used to improve products)",verified:true},
 {name:"Gemini 3.8 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.75,output:3.75,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Promo through Dec 31, 2026; then $1.50/$7.50",verified:true},
@@ -5469,8 +5471,8 @@ const pricingData=[
   {name:"GLM-5.3-Flash",provider:"Zhipu AI",cat:"llm",unit:"per_1m_tokens",input:0.15,output:0.5,free:false,url:"https://docs.z.ai/guides/overview/pricing",note:"Precio de lista: la promo de lanzamiento del 50% vencio el 2026-09-09 y la pagina ahora lista $0.15/$0.50",verified:true},
   {name:"Muse Spark 1.3",provider:"Meta",cat:"llm",unit:"per_1m_tokens",input:1.25,output:4.25,free:false,url:"https://developer.meta.com/ai/models/muse-spark/",note:"Cached $0.15; contributor tier $0.10/$0.20 (Meta trains on your data)",verified:true},
   {name:"Muse Wonder",provider:"Meta",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://developer.meta.com/ai/models/muse-wonder/",note:"Cached $0.20; 1M context. Muse Wonder Full is not on the API (Muse Code subscription only)",verified:true},
-  {name:"Gemini 2.5 Pro",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:1.25,output:10,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"≤200K ctx; $2.50/$15 over 200K. Deprecated: from Dec 1, 2026 requests route to Gemini 3.8 Flash and are billed at its rates",verified:true},
-  {name:"Gemini 2.5 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.30,output:2.50,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Deprecated: from Dec 1, 2026 requests route to Gemini 3.5 Flash-Lite and are billed at its rates",verified:true},
+  {name:"Gemini 2.5 Pro",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:1.25,output:10,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Not on current pricing page",verified:false},
+  {name:"Gemini 2.5 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.30,output:2.50,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Not on current pricing page",verified:false},
   {name:"Grok 4.3",provider:"SpaceXSI",cat:"llm",unit:"per_1m_tokens",input:1.25,output:2.5,free:false,url:"https://docs.x.ai/docs/pricing",note:"Cached $0.20; 2x over 200K ctx",verified:true},
   {name:"Grok 4 Fast",provider:"SpaceXSI",cat:"llm",unit:"per_1m_tokens",input:0.20,output:0.50,free:false,url:"https://x.ai/api",note:"Legacy; not on docs.x.ai pricing table",verified:false},
   {name:"Grok 4.6",provider:"SpaceXSI",cat:"llm",unit:"per_1m_tokens",input:2,output:6,free:false,url:"https://docs.x.ai/docs/pricing",note:"Cached $0.50; 2x over 200K ctx",verified:true},
@@ -5539,6 +5541,8 @@ const pricingData=[
   {name:"gpt-4o-transcribe (Whisper successor)",provider:"OpenAI",cat:"audio",unit:"per_minute",per_unit:0.006,free:false,url:"https://platform.openai.com/docs/pricing",note:"STT $0.006/min; gpt-transcribe $0.0045/min; live $0.017/min",verified:true},
   {name:"Qwen3.8-27B",provider:"Alibaba",cat:"multi",unit:"per_1m_tokens",input:0.5,output:3,free:true,free_note:"Open weights (self-host) + 1M tokens gratis por 90 dias en Model Studio",url:"https://www.alibabacloud.com/help/en/model-studio/model-pricing",note:"Region Singapur, tier 0-1M tokens, modos Non-Thinking y Thinking",verified:true},
   {name:"Claude Mythos 5.1",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:10,output:50,free:false,url:"https://platform.claude.com/docs/en/about-claude/pricing",note:"Limited availability; cache read $0.25 (2.5% del input base), batch 50% off ($5/$25)",verified:true},
+  {name:"GLM-5.4",provider:"Zhipu AI",cat:"llm",unit:"per_1m_tokens",input:1.4,output:4.4,free:false,url:"https://docs.z.ai/guides/overview/pricing",note:"",verified:true},
+  {name:"MiniMax M4",provider:"MiniMax",cat:"llm",unit:"per_1m_tokens",input:0.8,output:3.1,free:false,url:"https://platform.minimax.io/docs/guides/pricing-paygo",note:"Pay-as-you-go",verified:true},
 ];
 
 function fmtPrice(p){if(p===0)return'<span style="color:#34d399">free</span>';if(p<0.01)return'$'+p.toFixed(4);if(p<1)return'$'+p.toFixed(2);return'$'+p.toFixed(2);}
