@@ -2028,6 +2028,8 @@ const models = [
 {name:"Fish Audio S3 Pro",date:"2026-12-02",company:"Fish Audio",open:false,intelligence:38,type:"TTS (voice agents)",cat:"audio"},
 {name:"Ling-3.2-flash",date:"2026-12-07",company:"inclusionAI (Ant)",open:true,intelligence:45,type:"MoE multimodal (open, MIT)",cat:"multi"},
 {name:"Mistral Crash Dynamics",date:"2026-12-03",company:"Mistral AI",open:false,intelligence:12,type:"Physics foundation model",cat:"world"},
+{name:"Cohere Transcribe 2",date:"2026-12-04",company:"Cohere",open:true,intelligence:10,type:"ASR (2B, open, Apache 2.0)",cat:"audio"},
+{name:"Cohere Transcribe 2 Nano",date:"2026-12-04",company:"Cohere",open:true,intelligence:8,type:"ASR (450M, open, on-device)",cat:"audio"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3077,6 +3079,8 @@ const modelUrls={
 "Fish Audio S3 Pro":"https://fish.audio/blog/fish-audio-s3-pro/",
 "Ling-3.2-flash":"https://huggingface.co/inclusionAI/Ling-3.2-flash",
 "Mistral Crash Dynamics":"https://mistral.ai/news/mistral-crash-dynamics",
+"Cohere Transcribe 2":"https://cohere.com/blog/transcribe-2",
+"Cohere Transcribe 2 Nano":"https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
