@@ -2030,6 +2030,8 @@ const models = [
 {name:"Mistral Crash Dynamics",date:"2026-12-03",company:"Mistral AI",open:false,intelligence:12,type:"Physics foundation model",cat:"world"},
 {name:"Cohere Transcribe 2",date:"2026-12-04",company:"Cohere",open:true,intelligence:10,type:"ASR (2B, open, Apache 2.0)",cat:"audio"},
 {name:"Cohere Transcribe 2 Nano",date:"2026-12-04",company:"Cohere",open:true,intelligence:8,type:"ASR (450M, open, on-device)",cat:"audio"},
+{name:"Nano Banana 3",date:"2026-12-08",company:"Google",open:false,intelligence:19,type:"Image gen/edit (layers, alpha)",cat:"image"},
+{name:"Magenta RealTime 3",date:"2026-12-08",company:"Google",open:true,intelligence:20,type:"Music Gen (live, full-duplex)",cat:"audio"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3081,6 +3083,8 @@ const modelUrls={
 "Mistral Crash Dynamics":"https://mistral.ai/news/mistral-crash-dynamics",
 "Cohere Transcribe 2":"https://cohere.com/blog/transcribe-2",
 "Cohere Transcribe 2 Nano":"https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+"Nano Banana 3":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+"Magenta RealTime 3":"https://magenta.withgoogle.com/magenta-realtime-3",
 };
 models.forEach(m=>{m.url=modelUrls[m.name]||"#"});
 
