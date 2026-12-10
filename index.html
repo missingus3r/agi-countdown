@@ -2032,6 +2032,9 @@ const models = [
 {name:"Cohere Transcribe 2 Nano",date:"2026-12-04",company:"Cohere",open:true,intelligence:8,type:"ASR (450M, open, on-device)",cat:"audio"},
 {name:"Nano Banana 3",date:"2026-12-08",company:"Google",open:false,intelligence:19,type:"Image gen/edit (layers, alpha)",cat:"image"},
 {name:"Magenta RealTime 3",date:"2026-12-08",company:"Google",open:true,intelligence:20,type:"Music Gen (live, full-duplex)",cat:"audio"},
+{name:"Voxtral Transcribe 3",date:"2026-12-01",company:"Mistral AI",open:false,intelligence:30,type:"ASR (53 langs, diarization)",cat:"audio"},
+{name:"SPECTER3",date:"2026-12-08",company:"Ai2",open:true,intelligence:8,type:"Scientific embeddings (open)",cat:"multi"},
+{name:"FLUX 3.1 Video",date:"2026-12-09",company:"Black Forest Labs",open:false,intelligence:27,type:"Reference-to-Video",cat:"video"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3070,6 +3073,9 @@ const modelUrls={
 "DR Tulu 2":"https://allenai.org/blog/dr-tulu2",
 "MolmoWeb 2":"https://allenai.org/blog/molmoweb2",
 "FLUX 3.1 Image":"https://bfl.ai/blog/flux-3-1",
+"FLUX 3.1 Video":"https://bfl.ai/blog/flux-3-1-video",
+"SPECTER3":"https://allenai.org/blog/specter3",
+"Voxtral Transcribe 3":"https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive",
 "MAI-Transcribe-2.5":"https://microsoft.ai/news/mai-transcribe-2-5/",
 "Sico-GUI":"https://huggingface.co/microsoft/Sico-GUI-9B",
 "FLUNG 8B":"https://huggingface.co/black-forest-labs/flung-8b",
@@ -4103,9 +4109,9 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-08",
+  checked:"2026-12-10",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-04",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-08",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
      top:[["Claude Fable 5.2",70.06,"%"],["Claude Sonnet 5.5",69.45,"%"],["Gemini 4 Neon",69.23,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
