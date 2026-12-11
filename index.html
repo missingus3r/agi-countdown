@@ -2038,6 +2038,11 @@ const models = [
 {name:"Midjourney V9",date:"2026-12-09",company:"Midjourney",open:false,intelligence:20,type:"Diffusion (4K, thinking mode)",cat:"image"},
 {name:"Qwen-SVG",date:"2026-12-10",company:"Alibaba",open:false,intelligence:22,type:"SVG code: image/video/audio",cat:"multi"},
 {name:"Ideogram 4.6 Dev",date:"2026-12-09",company:"Ideogram",open:true,intelligence:26,type:"Open edit model (9B)",cat:"image"},
+{name:"TranscribePsy2",date:"2026-12-10",company:"Tether",open:true,intelligence:24,type:"ASR (0.6B, 25 langs)",cat:"audio"},
+{name:"Vidu S3",date:"2026-12-07",company:"Shengshu",open:true,intelligence:16,type:"Real-time video (up to 133B)",cat:"video"},
+{name:"WePocketModel 1.0",date:"2026-11-23",company:"Tencent",open:true,intelligence:26,type:"On-device multimodal (2B/4B)",cat:"multi"},
+{name:"OpenEmbed",date:"2026-11-18",company:"UCSC",open:true,intelligence:10,type:"Multimodal embeddings (0.8-9B)",cat:"multi"},
+{name:"MoGe-3",date:"2026-08-18",company:"Microsoft",open:true,intelligence:6,type:"Monocular geometry",cat:"3d"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -3080,6 +3085,11 @@ const modelUrls={
 "Midjourney V9":"https://x.com/midjourney/status/2130759354194518145",
 "Qwen-SVG":"https://qwen.ai/blog?id=qwen-svg",
 "Ideogram 4.6 Dev":"https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+"TranscribePsy2":"https://huggingface.co/blog/qvac/transcribepsy2",
+"Vidu S3":"https://github.com/shengshu-ai/Vidu-S3",
+"WePocketModel 1.0":"https://github.com/Tencent/WePocketModel",
+"OpenEmbed":"https://huggingface.co/UCSC-VLAA/OpenEmbed-9B",
+"MoGe-3":"https://microsoft.github.io/MoGe-3/",
 "SPECTER3":"https://allenai.org/blog/specter3",
 "Voxtral Transcribe 3":"https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive",
 "MAI-Transcribe-2.5":"https://microsoft.ai/news/mai-transcribe-2-5/",
@@ -4115,11 +4125,11 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-10",
+  checked:"2026-12-11",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-08",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-10",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
-     top:[["Claude Fable 5.2",70.06,"%"],["Claude Sonnet 5.5",69.45,"%"],["Gemini 4 Neon",69.23,"%"]]},
+     top:[["Claude Fable 5.2",70.35,"%"],["Gemini 4 Neon",69.76,"%"],["Claude Sonnet 5.5",69.67,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
      desc:{en:"Can a model do the research that builds the next model? Autonomous LLM R&D (compression, LM training, harness engineering, post-training) scored against published, human and frontier references. 24 models tested.",es:"\u00bfPuede un modelo hacer la investigaci\u00f3n que construye al siguiente? I+D aut\u00f3nomo de LLM (compresi\u00f3n, entrenamiento, harness, post-entrenamiento) puntuado contra referencias publicadas, humanas y de frontera. 24 modelos evaluados.",pt:"Um modelo consegue fazer a pesquisa que constr\u00f3i o pr\u00f3ximo? P&D aut\u00f4nomo de LLM (compress\u00e3o, treino, harness, p\u00f3s-treino) pontuado contra refer\u00eancias publicadas, humanas e de fronteira. 24 modelos avaliados."},
      top:[["Claude Fable 5.2",38,"%"],["Claude Opus 5.5",37.31,"%"],["Claude Fable 5.1",36.09,"%"]]},
@@ -4934,14 +4944,20 @@ const companyMeta = {
   "HIRO Industries":{d:"hiroindustries.com",u:"https://hiroindustries.com/"},
 "Honor":{d:"honor.com",u:"https://www.honor.com"},
 "HTC":{d:"vive.com",u:"https://www.vive.com/"},
+  "Hyperhands":{d:"hyperhands.cn",u:"https://hyperhands.cn"},
 "INMO":{d:"inmo.com",u:"https://www.inmo.com/"},
+  "Noble Machines":{d:"noblemachines.ai",u:"https://www.noblemachines.ai"},
 "Nori Robotics":{d:"norirobotics.com",u:"https://www.norirobotics.com"},
 "PNDbotics":{d:"pndbotics.com",u:"https://www.pndbotics.com"},
+  "Pudu Robotics":{d:"pudurobotics.com",u:"https://www.pudurobotics.com"},
   "Reward AI":{d:"rewardai.com",u:"https://www.rewardai.com"},
 "Rokid":{d:"rokid.com",u:"https://global.rokid.com/"},
   "ROBOTERA":{d:"robotera.com",u:"https://www.robotera.com"},
   "Shanghai AI Lab (ATRIA)":{d:"shlab.org.cn",u:"https://www.shlab.org.cn"},
+  "Shengshu":{d:"vidu.com",u:"https://www.vidu.com"},
   "StepFun":{d:"stepfun.com",u:"https://stepfun.com"},
+  "Tether":{d:"tether.io",u:"https://qvac.tether.io"},
+  "UCSC":{d:"ucsc.edu",u:"https://huggingface.co/UCSC-VLAA"},
   "ugo Inc.":{d:"ugo.plus",u:"https://ugo.plus"},
 "X-Humanoid":{d:"x-humanoid.com",u:"https://www.x-humanoid.com"},
   "Meituan":{d:"longcatai.org",u:"https://www.longcatai.org"},
@@ -5417,7 +5433,7 @@ curl -s '${base}?api=v1/stats' | sed -n 's/.*&lt;pre[^&gt;]*&gt;//;s/&lt;\\/pre&
 // --- Pricing data (USD, verified May 2026 where possible) ---
 // units: per_1m_tokens (LLM/embed) | per_image | per_second | per_1k_chars | plan
 // verified: true = source page checked recently; false = approximate / well-known rate
-const PRICING_VERIFIED="2026-12-08"; // refreshed by the research-daily cron (§5 a5) every 3 days
+const PRICING_VERIFIED="2026-12-11"; // refreshed by the research-daily cron (§5 a5) every 3 days
 const pricingData=[
   {name:"GPT-6.1 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-sol",note:"Cached input $0.10/1M; standard short context",verified:true},
   {name:"GPT-6.1 Terra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:1,output:5,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-terra",note:"Cached input $0.05/1M; >272K input 2x in / 1.5x out",verified:true},
@@ -5472,6 +5488,7 @@ const pricingData=[
   {name:"Gemini 3.1 Pro",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:2,output:12,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"≤200K ctx; $4/$18 over 200K",verified:true},
   {name:"Gemini 3 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.5,output:3,free:true,free_note:"Legacy Flash model: flat $0.50 in (texto/imagen/video), $1.00 audio in, $3.00 out. Cached $0.05 / $0.10 audio. Sin promo ni fecha de vencimiento en la pagina",url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Flat rate, no promo listed",verified:true},
   {name:"Gemini 3.1 Flash-Lite",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.25,output:1.50,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",verified:true},
+  {name:"Gemini 4 Live",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:0.75,output:4.50,free:true,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Text; audio $3.00 in / $12.00 out per 1M ($0.005/min in, $0.018/min out)",verified:true},
   {name:"Gemini 3.5 Flash",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:1.50,output:9,free:false,url:"https://ai.google.dev/gemini-api/docs/pricing",note:"Not on current pricing page",verified:false},
   {name:"Gemini 4 Argon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://aistudio.google.com/docs/pricing",note:"Deprecated: from Dec 15, 2026 requests route to Gemini 4 Carbon",verified:true},
   {name:"Gemini 4 Carbon",provider:"Google",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://aistudio.google.com/docs/pricing",note:"Output includes thinking tokens; caching $0.20/1M",verified:true},
@@ -5740,6 +5757,9 @@ const roboticsData=[
   {cat:"research",name:"MABEL",company:"NYU",domain:"nyu.edu",type:{en:"Open-source mobile bimanual robot",es:"Robot bimanual móvil de código abierto",pt:"Robô bimanual móvel de código aberto"},desc:{en:"Open hardware and software mobile bimanual platform from New York University researchers: 56 functional DOF, two 7-DOF arms with 17-DOF dexterous hands, an actuated neck and a holonomic swerve base, teleoperated for robot learning. Parts subtotal about $8,056. Released Nov 2026 (arXiv 2611.04083).",es:"Plataforma bimanual móvil de hardware y software abiertos de investigadores de la New York University: 56 grados de libertad, dos brazos de 7 DOF con manos diestras de 17 DOF, cuello actuado y base holonómica swerve, teleoperada para aprendizaje robótico. Piezas por unos USD 8.056. Publicada en noviembre de 2026 (arXiv 2611.04083).",pt:"Plataforma bimanual móvel de hardware e software abertos de pesquisadores da New York University: 56 graus de liberdade, dois braços de 7 DOF com mãos hábeis de 17 DOF, pescoço atuado e base holonômica swerve, teleoperada para aprendizado robótico. Peças por cerca de USD 8.056. Publicada em novembro de 2026 (arXiv 2611.04083)."},url:"https://robotmabel.github.io",img:""},
   {cat:"work",name:"Gallop",company:"ASUS",domain:"asus.com",type:{en:"Industrial 2-arm humanoid",es:"Humanoide industrial 2 brazos",pt:"Humanoide industrial 2 braços"},desc:{en:"ASUS's first humanoid, announced Nov 13, 2026. Two arms on a fixed base (wheeled version planned), in-house tactile dexterous hand, one NVIDIA Jetson AGX Thor. First task: packing 15 parts per motherboard box in ~20 s. Partner pilots 2H 2027, launch 2H 2028.",es:"Primer humanoide de ASUS, anunciado el 13/11/2026. Dos brazos sobre base fija (versión con ruedas planeada), mano diestra con tacto propia, un NVIDIA Jetson AGX Thor. Primera tarea: empacar 15 piezas por caja de motherboard en ~20 s. Pilotos 2S 2027, lanzamiento 2S 2028.",pt:"Primeiro humanoide da ASUS, anunciado em 13/11/2026. Dois braços em base fixa (versão com rodas planejada), mão destra com tato própria, um NVIDIA Jetson AGX Thor. Primeira tarefa: embalar 15 peças por caixa de placa-mãe em ~20 s. Pilotos 2S 2027, lançamento 2S 2028."},url:"https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot/",img:"https://press.asus.com/assets/w_1200,h_630/a20cb302-3313-499d-8ddc-4d565eaaadf0/Factory-Proven%20Physical%20AI_%20Why%20ASUS%20Is%20Building%20a%20Humanoid%20Robot.jpg"},
   {cat:"hands",name:"PHD-Hand",company:"NJIT",domain:"phd-hand.github.io",type:{en:"Printable dexterous hand",es:"Mano diestra imprimible",pt:"Mão destra imprimível"},desc:{en:"Research hand from NJIT with linkage-driven 3-DOA digits and flexure hinges, 3D-printed in TPU/PETG on a budget FFF printer. Parts cost under $650. Accepted at IEEE-RAS Humanoids 2026.",es:"Mano de investigación de NJIT con dedos de 3 GDL accionados por eslabones y bisagras flexibles, impresa en 3D (TPU/PETG) en una impresora FFF económica. Las piezas cuestan menos de USD 650. Aceptada en IEEE-RAS Humanoids 2026.",pt:"Mão de pesquisa da NJIT com dedos de 3 GDL acionados por elos e dobradiças flexíveis, impressa em 3D (TPU/PETG) numa impressora FFF barata. As peças custam menos de US$ 650. Aceita no IEEE-RAS Humanoids 2026."},url:"https://phd-hand.github.io/",img:"https://phd-hand.github.io/media/digit-design.webp"},
+  {cat: "hands", name: "Hyperhands F1", company: "Hyperhands", domain: "hyperhands.cn", type: {en: "37-DoF tendon-driven hand", es: "Mano tendinosa de 37 GDL", pt: "Mão tendinosa de 37 GDL"}, desc: {en: "Pin-free bionic dexterous hand with 37 DoF (19 actively driven), tendon-driven fingers and direct-drive knuckles. 300 g, 20 kg grip payload and a 10-point tactile array per finger. Debuted at GITEX Global 2026 in Dubai; specs are the manufacturer's own.", es: "Mano diestra biónica sin pasadores con 37 GDL (19 activos), dedos tendinosos y nudillos de accionamiento directo. 300 g, 20 kg de agarre y matriz táctil de 10 puntos por dedo. Debutó en GITEX Global 2026 en Dubái; las specs son del fabricante.", pt: "Mão destra biônica sem pinos com 37 GDL (19 ativos), dedos por tendões e nós de acionamento direto. 300 g, 20 kg de preensão e matriz tátil de 10 pontos por dedo. Estreou na GITEX Global 2026 em Dubai; as specs são do fabricante."}, url: "https://hyperhands.cn", img: ""},
+  {cat: "work", name: "PUDU D9", company: "Pudu Robotics", domain: "pudurobotics.com", type: {en: "Full-size service humanoid", es: "Humanoide de servicio", pt: "Humanoide de serviço"}, desc: {en: "Upgraded 170 cm, 65 kg biped with 42 DoF, 11-DoF hands, 275 TOPS of compute and a 20 kg payload, running the PuduFM embodied model. First public showing outside China at GITEX Global 2026; no price announced.", es: "Bípedo mejorado de 170 cm y 65 kg con 42 GDL, manos de 11 GDL, 275 TOPS y 20 kg de carga, con el modelo corporizado PuduFM. Primera muestra fuera de China en GITEX Global 2026; sin precio.", pt: "Bípede atualizado de 170 cm e 65 kg com 42 GDL, mãos de 11 GDL, 275 TOPS e 20 kg de carga, com o modelo incorporado PuduFM. Primeira exibição fora da China na GITEX Global 2026; sem preço."}, url: "https://www.pudurobotics.com/en/products/d9", img: ""},
+  {cat: "work", name: "Moby", company: "Noble Machines", domain: "noblemachines.ai", type: {en: "Bipedal industrial humanoid", es: "Humanoide industrial bípedo", pt: "Humanoide industrial bípede"}, desc: {en: "General-purpose bipedal industrial robot that learns tasks by demonstration, for construction sites, truck loading and plant shelves. Pre-orders opened on 9 Dec 2026 with shipments from Q2 2027; 50 lb payload and 5 h of battery.", es: "Robot industrial bípedo de propósito general que aprende tareas por demostración, para obras, carga de camiones y estantes de planta. Pre-pedidos desde el 9/12/2026, envíos desde el 2T 2027; 50 lb de carga y 5 h de batería.", pt: "Robô industrial bípede de uso geral que aprende tarefas por demonstração, para obras, carga de caminhões e prateleiras. Pré-vendas desde 9/12/2026, envios a partir do 2T 2027; 50 lb de carga e 5 h de bateria."}, url: "https://www.noblemachines.ai/", img: ""}
 ];
 const smartGlassesData=[
   {cat:"hud",name:"MemoMind One",company:"MemoMind",domain:"memo-mind.com",type:{en:"Camera-free binocular AI HUD",es:"HUD IA binocular sin cámara",pt:"HUD de IA binocular sem câmera"},desc:{en:"46.6 g camera-free glasses with dual Micro-LED waveguide displays (640×350, 25° FoV, 2,000 nits), Harman open-ear audio, live captions and translation, and up to 16 hours of mixed use. Introduced in 2026 by XGIMI-incubated MemoMind.",es:"Lentes sin cámara de 46,6 g con pantallas binoculares Micro-LED de guía de onda (640×350, campo de 25°, 2.000 nits), audio abierto Harman, subtítulos y traducción en vivo, y hasta 16 horas de uso mixto. Presentados en 2026 por MemoMind, incubada por XGIMI.",pt:"Óculos sem câmera de 46,6 g com telas binoculares Micro-LED de guia de onda (640×350, campo de 25°, 2.000 nits), áudio aberto Harman, legendas e tradução ao vivo, e até 16 horas de uso misto. Apresentados em 2026 pela MemoMind, incubada pela XGIMI."},url:"https://www.memo-mind.com/pages/memomind-one",img:"https://www.memo-mind.com/cdn/shop/files/MemoMind_products_gallery.webp?v=1784270053&width=2048"},
