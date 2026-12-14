@@ -858,6 +858,7 @@ const COMPANY_COUNTRY={
   "Tesla":{c:"United States of America",f:"🇺🇸",lat:30.22,lng:-97.62},
   "NYU":{d:"nyu.edu",u:"https://robotmabel.github.io"},
   "Microsoft":{c:"United States of America",f:"🇺🇸",lat:47.67,lng:-122.12},
+  "Grafana Labs":{c:"United States of America",f:"🇺🇸",lat:40.71,lng:-74.01},
   "Anthropic":{c:"United States of America",f:"🇺🇸",lat:37.77,lng:-122.41},
   "SpaceXSI":{c:"United States of America",f:"🇺🇸",lat:37.76,lng:-122.40},
   "IBM":{c:"United States of America",f:"🇺🇸",lat:41.11,lng:-73.72},
@@ -2046,10 +2047,14 @@ const models = [
 {name:"WePocketModel 1.0",date:"2026-11-23",company:"Tencent",open:true,intelligence:26,type:"On-device multimodal (2B/4B)",cat:"multi"},
 {name:"OpenEmbed",date:"2026-11-18",company:"UCSC",open:true,intelligence:10,type:"Multimodal embeddings (0.8-9B)",cat:"multi"},
 {name:"MoGe-3",date:"2026-08-18",company:"Microsoft",open:true,intelligence:6,type:"Monocular geometry",cat:"3d"},
+{name:"ZAYA1.5-8B-Diffusion",date:"2026-12-09",company:"Zyphra",open:true,intelligence:38,type:"Text diffusion MoE (8B, open)",cat:"llm"},
+{name:"O11y-1 Flash",date:"2026-12-10",company:"Grafana Labs",open:true,intelligence:40,type:"Observability LLM (27B, open)",cat:"llm"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
 const modelUrls={
+"ZAYA1.5-8B-Diffusion":"https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+"O11y-1 Flash":"https://grafana.com/press/2026/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
 "Mischief 1":"https://tbc.co",
 "Canva Brush":"https://www.canva.com/newsroom/news/canva-brush/",
 "WeVisOne-VL-4B":"https://huggingface.co/tencent/WeVisOne-VL-4B",
@@ -4131,11 +4136,11 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-11",
+  checked:"2026-12-14",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-10",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-12",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
-     top:[["Claude Fable 5.2",70.35,"%"],["Gemini 4 Neon",69.76,"%"],["Claude Sonnet 5.5",69.67,"%"]]},
+     top:[["GPT-6.3 Astra",71.74,"%"],["Claude Fable 5.2",70.35,"%"],["Gemini 4 Neon",69.76,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
      desc:{en:"Can a model do the research that builds the next model? Autonomous LLM R&D (compression, LM training, harness engineering, post-training) scored against published, human and frontier references. 24 models tested.",es:"\u00bfPuede un modelo hacer la investigaci\u00f3n que construye al siguiente? I+D aut\u00f3nomo de LLM (compresi\u00f3n, entrenamiento, harness, post-entrenamiento) puntuado contra referencias publicadas, humanas y de frontera. 24 modelos evaluados.",pt:"Um modelo consegue fazer a pesquisa que constr\u00f3i o pr\u00f3ximo? P&D aut\u00f4nomo de LLM (compress\u00e3o, treino, harness, p\u00f3s-treino) pontuado contra refer\u00eancias publicadas, humanas e de fronteira. 24 modelos avaliados."},
      top:[["Claude Fable 5.2",38,"%"],["Claude Opus 5.5",37.31,"%"],["Claude Fable 5.1",36.09,"%"]]},
@@ -4994,6 +4999,7 @@ const companyMeta = {
   "Genmo":{d:"genmo.ai",u:"https://www.genmo.ai"},
   "Gesture Platforms":{d:"gestureplatforms.com",u:"https://gestureplatforms.com"},
   "Google DeepMind":{d:"deepmind.google",u:"https://deepmind.google"},
+  "Grafana Labs":{d:"grafana.com",u:"https://grafana.com"},
   "Google":{d:"google.com",u:"https://ai.google"},
   "Honda":{d:"global.honda",u:"https://global.honda/en/RandD/field/hgrx/honda-multi-fingered-hand/"},
   "Huawei":{d:"huawei.com",u:"https://www.huawei.com"},
@@ -5439,7 +5445,7 @@ curl -s '${base}?api=v1/stats' | sed -n 's/.*&lt;pre[^&gt;]*&gt;//;s/&lt;\\/pre&
 // --- Pricing data (USD, verified May 2026 where possible) ---
 // units: per_1m_tokens (LLM/embed) | per_image | per_second | per_1k_chars | plan
 // verified: true = source page checked recently; false = approximate / well-known rate
-const PRICING_VERIFIED="2026-12-11"; // refreshed by the research-daily cron (§5 a5) every 3 days
+const PRICING_VERIFIED="2026-12-14"; // refreshed by the research-daily cron (§5 a5) every 3 days
 const pricingData=[
   {name:"GPT-6.1 Sol",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-sol",note:"Cached input $0.10/1M; standard short context",verified:true},
   {name:"GPT-6.1 Terra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:1,output:5,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-terra",note:"Cached input $0.05/1M; >272K input 2x in / 1.5x out",verified:true},
@@ -5534,12 +5540,12 @@ const pricingData=[
   {name:"Mistral Large 3",provider:"Mistral",cat:"llm",unit:"per_1m_tokens",input:0.5,output:1.5,free:false,url:"https://mistral.ai/pricing/api",note:"Not on current pricing page (checked 2026-11-08)",verified:false},
   {name:"Mistral Medium 3.5",provider:"Mistral",cat:"llm",unit:"per_1m_tokens",input:1.5,output:7.5,free:false,url:"https://mistral.ai/pricing/api",note:"Not on current pricing page (checked 2026-11-08)",verified:false},
   {name:"Mistral Small 4",provider:"Mistral",cat:"llm",unit:"per_1m_tokens",input:0.15,output:0.6,free:false,url:"https://mistral.ai/pricing/api",verified:true},
-  {name:"Codestral",provider:"Mistral",cat:"llm",unit:"per_1m_tokens",input:0.3,output:0.9,free:false,url:"https://mistral.ai/pricing/api",note:"Coding specialist",verified:true},
+  {name:"Codestral",provider:"Mistral",cat:"llm",unit:"per_1m_tokens",input:0.3,output:0.9,free:false,url:"https://mistral.ai/pricing/api",note:"Coding specialist; Not on current pricing page (2026-12-14)",verified:false},
   {name:"Llama 3.3 70B",provider:"Meta (Together)",cat:"llm",unit:"per_1m_tokens",input:1.04,output:1.04,free:true,free_note:"Not on current pricing page",url:"https://www.together.ai/pricing",verified:false},
   {name:"Qwen3.5 397B",provider:"Alibaba (Together)",cat:"llm",unit:"per_1m_tokens",input:0.60,output:3.60,free:true,url:"https://www.together.ai/pricing",note:"Not on Together serverless pricing (only fine-tuning) as of 2026-11-08",verified:false},
   {name:"Qwen3-Coder 480B",provider:"Alibaba (Together)",cat:"llm",unit:"per_1m_tokens",input:2,output:2,free:true,url:"https://www.together.ai/pricing",note:"Legacy; not in Together serverless table",verified:false},
   {name:"Gemma 4 31B",provider:"Google (Together)",cat:"llm",unit:"per_1m_tokens",input:0.39,output:0.97,free:true,free_note:"Not on current pricing page",url:"https://www.together.ai/pricing",verified:false},
-  {name:"gpt-oss 120B",provider:"OpenAI (Together)",cat:"llm",unit:"per_1m_tokens",input:0.15,output:0.60,free:true,free_note:"Open weights",url:"https://www.together.ai/pricing",verified:true},
+  {name:"gpt-oss 120B",provider:"OpenAI (Together)",cat:"llm",unit:"per_1m_tokens",input:0.15,output:0.60,free:true,free_note:"Open weights",url:"https://www.together.ai/pricing",note:"Not on current pricing page (2026-12-14)",verified:false},
   {name:"ZAYA1-8B",provider:"Zyphra",cat:"llm",unit:"per_1m_tokens",input:0,output:0,free:true,free_note:"Open weights, self-host",url:"https://www.zyphra.com/post/zaya1-8b",verified:false},
   {name:"Kimi K2.6",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:0.60,output:2.50,free:false,url:"https://moonshot.ai/",note:"Not on platform.kimi.ai pricing (superseded by K3)",verified:false},
   {name:"Kimi K3",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:3,output:15,free:false,url:"https://platform.kimi.ai/docs/pricing/chat-k3",note:"Cache hit $0.30; 1M context",verified:true},
