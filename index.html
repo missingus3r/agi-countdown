@@ -859,6 +859,8 @@ const COMPANY_COUNTRY={
   "NYU":{d:"nyu.edu",u:"https://robotmabel.github.io"},
   "Microsoft":{c:"United States of America",f:"🇺🇸",lat:47.67,lng:-122.12},
   "Grafana Labs":{c:"United States of America",f:"🇺🇸",lat:40.71,lng:-74.01},
+  "InternLM":{c:"China",f:"🇨🇳",lat:31.23,lng:121.47},
+  "Jina AI":{c:"Germany",f:"🇩🇪",lat:52.52,lng:13.40},
   "Anthropic":{c:"United States of America",f:"🇺🇸",lat:37.77,lng:-122.41},
   "SpaceXSI":{c:"United States of America",f:"🇺🇸",lat:37.76,lng:-122.40},
   "IBM":{c:"United States of America",f:"🇺🇸",lat:41.11,lng:-73.72},
@@ -2052,10 +2054,24 @@ const models = [
 {name:"Gavel-1 Flash",date:"2026-12-10",company:"Grafana Labs",open:true,intelligence:20,type:"Agent judge (open weights)",cat:"llm"},
 {name:"DeepSeek-V4.1-Flash-1214",date:"2026-12-14",company:"DeepSeek",open:true,intelligence:60,type:"MoE multimodal (552B, update)",cat:"multi"},
 {name:"LIVoice-Simul-4B",date:"2026-12-14",company:"Tencent",open:true,intelligence:22,type:"Live S2S translate (4B, open)",cat:"audio"},
+{name:"Nemotron 3.5 Decision 8B",date:"2026-12-15",company:"NVIDIA",open:true,intelligence:30,type:"Decision model (8B, open)",cat:"multi"},
+{name:"Gemini Decision 2",date:"2026-12-15",company:"Google",open:false,intelligence:40,type:"Decisions model (closed-set)",cat:"multi"},
+{name:"Sage-Decision-1.5",date:"2026-12-15",company:"InternLM",open:true,intelligence:38,type:"Decision model (0.8B-27B)",cat:"multi"},
+{name:"jina-decision-v1",date:"2026-12-15",company:"Jina AI",open:true,intelligence:35,type:"Decision model (25B-A3.8B)",cat:"multi"},
+{name:"Lyria 4",date:"2026-12-15",company:"Google",open:false,intelligence:15,type:"Music gen (stems, covers)",cat:"audio"},
+{name:"Seed3D 3.0",date:"2026-12-14",company:"ByteDance",open:false,intelligence:12,type:"3D Generation (4K/8K PBR)",cat:"3d"},
+{name:"FLiTo",date:"2026-12-14",company:"Apple",open:true,intelligence:6,type:"Image-to-3D (1-step)",cat:"3d"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
 const modelUrls={
+"Nemotron 3.5 Decision 8B":"https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+"Gemini Decision 2":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+"Sage-Decision-1.5":"https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+"jina-decision-v1":"https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security/",
+"Lyria 4":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+"Seed3D 3.0":"https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+"FLiTo":"https://huggingface.co/apple/FLiTo",
 "DeepSeek-V4.1-Flash-1214":"https://api-docs.deepseek.com/news/news261214/",
 "LIVoice-Simul-4B":"https://huggingface.co/tencent/LIVoice-Simul-4B",
 "ZAYA1.5-8B-Diffusion":"https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
@@ -4142,9 +4158,9 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-14",
+  checked:"2026-12-16",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-12",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-15",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
      top:[["GPT-6.3 Astra",71.74,"%"],["Claude Fable 5.2",70.35,"%"],["Gemini 4 Neon",69.76,"%"]]},
     {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-11-19",
@@ -5006,6 +5022,8 @@ const companyMeta = {
   "Gesture Platforms":{d:"gestureplatforms.com",u:"https://gestureplatforms.com"},
   "Google DeepMind":{d:"deepmind.google",u:"https://deepmind.google"},
   "Grafana Labs":{d:"grafana.com",u:"https://grafana.com"},
+  "InternLM":{d:"internlm.intern-ai.org.cn",u:"https://huggingface.co/internlm"},
+  "Jina AI":{d:"jina.ai",u:"https://jina.ai"},
   "Google":{d:"google.com",u:"https://ai.google"},
   "Honda":{d:"global.honda",u:"https://global.honda/en/RandD/field/hgrx/honda-multi-fingered-hand/"},
   "Huawei":{d:"huawei.com",u:"https://www.huawei.com"},
