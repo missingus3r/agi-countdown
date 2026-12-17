@@ -2064,11 +2064,12 @@ const models = [
 {name:"Eleven Dubbing v2.5",date:"2026-12-15",company:"ElevenLabs",open:false,intelligence:31,type:"Dubbing (90+ langs, sings)",cat:"audio"},{name:"Gemini Live Duplex 1",date:"2026-12-16",company:"Google",open:false,intelligence:52,type:"Full-duplex audio+video dialogue",cat:"audio"},
 {name:"Gemini Live 1",date:"2026-12-16",company:"Google",open:false,intelligence:51,type:"Real-time dialogue (70+ langs)",cat:"audio"},{name:"Phonic-1.1",date:"2026-11-23",company:"Phonic",open:false,intelligence:40,type:"Speech-to-speech (agents)",cat:"audio"},
 {name:"Realtime1-Mini",date:"2026-12-14",company:"Fish Audio",open:true,intelligence:37,type:"Full-duplex speech-to-speech (35B-A3B)",cat:"audio"},{name:"GPT-Realtime-2.1",date:"2026-07-06",company:"OpenAI",open:false,intelligence:37,type:"Realtime voice (reasoning, tools)",cat:"audio"},
-{name:"GPT-Realtime-2.1-mini",date:"2026-07-06",company:"OpenAI",open:false,intelligence:32,type:"Realtime voice (distilled)",cat:"audio"},{name:"Voice Design v4",date:"2026-12-16",company:"ElevenLabs",open:false,intelligence:20,type:"Voice design (text-to-voice, accents)",cat:"audio"},
+{name:"GPT-Realtime-2.1-mini",date:"2026-07-06",company:"OpenAI",open:false,intelligence:32,type:"Realtime voice (distilled)",cat:"audio"},{name:"Voice Design v4",date:"2026-12-16",company:"ElevenLabs",open:false,intelligence:20,type:"Voice design (text-to-voice, accents)",cat:"audio"},{name:"Ava Zero",date:"2026-10-29",company:"Avartha",open:false,intelligence:36,type:"Voice agent (DeepSeek V4.1 Flash backend)",cat:"audio"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
 const modelUrls={
+"Ava Zero":"https://avartha.ai/blog/introducing-avartha/",
 "Voice Design v4":"https://elevenlabs.io/blog/voice-design-v4",
 "GPT-Realtime-2.1":"https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
 "GPT-Realtime-2.1-mini":"https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini",
@@ -5007,6 +5008,7 @@ const companyMeta = {
 "X-Humanoid":{d:"x-humanoid.com",u:"https://www.x-humanoid.com"},
   "Meituan":{d:"longcatai.org",u:"https://www.longcatai.org"},
   "Deepgram":{d:"deepgram.com",u:"https://deepgram.com"},
+  "Avartha":{d:"avartha.ai",u:"https://avartha.ai"},
   "Dynamic Labs":{d:"huggingface.co",u:"https://huggingface.co/dynamicslab",letter:"DL",letterColors:["#0d2a1a","#1a4a2e","#34d399"]},
   "ETH Zurich / EPFL":{d:"ethz.ch",u:"https://ethz.ch"},
   "EleutherAI":{d:"eleuther.ai",u:"https://www.eleuther.ai"},
