@@ -861,6 +861,8 @@ const COMPANY_COUNTRY={
   "Grafana Labs":{c:"United States of America",f:"🇺🇸",lat:40.71,lng:-74.01},
   "InternLM":{c:"China",f:"🇨🇳",lat:31.23,lng:121.47},
   "Jina AI":{c:"Germany",f:"🇩🇪",lat:52.52,lng:13.40},
+  "Prime Intellect":{c:"United States of America",f:"🇺🇸",lat:37.77,lng:-122.42},
+  "PixVerse":{c:"China",f:"🇨🇳",lat:39.90,lng:116.40},
   "Anthropic":{c:"United States of America",f:"🇺🇸",lat:37.77,lng:-122.41},
   "SpaceXSI":{c:"United States of America",f:"🇺🇸",lat:37.76,lng:-122.40},
   "IBM":{c:"United States of America",f:"🇺🇸",lat:41.11,lng:-73.72},
@@ -2071,11 +2073,26 @@ const models = [
 {name:"Mistral 5 Nano",date:"2026-12-17",company:"Mistral AI",open:true,intelligence:45,type:"Open MoE 95B/7B preview",cat:"llm"},
 {name:"Inkling Interaction",date:"2026-12-17",company:"Thinking Machines",open:false,intelligence:50,type:"Real-time interaction model",cat:"audio"},
 {name:"Muse Realtime Voice",date:"2026-09-23",company:"Meta",open:false,intelligence:40,type:"Realtime voice (speech tokens)",cat:"audio"},
-{name:"π1",date:"2026-12-16",company:"Physical Intelligence",open:false,intelligence:38,type:"Robotics (long-horizon VLA)",cat:"world"},
+{name:"π1",date:"2026-12-16",company:"Physical Intelligence",open:false,intelligence:38,type:"Robotics (long-horizon VLA)",cat:"world"},{name:"Gemini Helium",date:"2026-12-18",company:"Google",open:false,intelligence:64,type:"LLM (Flash tier, 1M ctx)",cat:"multi"},
+{name:"GPT-Live-1.2",date:"2026-12-18",company:"OpenAI",open:false,intelligence:50,type:"Full-duplex voice+video (API)",cat:"audio"},
+{name:"INTELLECT-4",date:"2026-12-18",company:"Prime Intellect",open:true,intelligence:56,type:"Agentic MoE (284B/13B, 1M)",cat:"llm"},
+{name:"Nemotron-Labs Cascade 3 (30B-A3B)",date:"2026-12-18",company:"NVIDIA",open:true,intelligence:43,type:"Agentic coding MoE (30B-A3B)",cat:"code"},
+{name:"jina-embeddings-v5.1-omni",date:"2026-12-19",company:"Jina AI",open:true,intelligence:11,type:"Omni embeddings (nano/small)",cat:"multi"},
+{name:"Muse Video 2",date:"2026-12-16",company:"Meta",open:false,intelligence:29,type:"Video Gen (30 s + audio)",cat:"video"},
+{name:"Muse Image 2",date:"2026-12-16",company:"Meta",open:false,intelligence:32,type:"Image Gen (edit by keyframe)",cat:"image"},
+{name:"PixVerse V7",date:"2026-12-15",company:"PixVerse",open:false,intelligence:28,type:"Video Gen (60 s, 2K, audio)",cat:"video"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
 const modelUrls={
+"Gemini Helium":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+"GPT-Live-1.2":"https://openai.com/index/introducing-gpt-live-1-2/",
+"INTELLECT-4":"https://huggingface.co/PrimeIntellect/INTELLECT-4",
+"Nemotron-Labs Cascade 3 (30B-A3B)":"https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+"jina-embeddings-v5.1-omni":"https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/",
+"Muse Video 2":"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+"Muse Image 2":"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+"PixVerse V7":"https://pixverse.ai/en/blog/pixverse-unveils-v7",
 "Mistral 5 Flash":"https://mistral.ai/news/mistral-5/",
 "Mistral 5 Nano":"https://mistral.ai/news/mistral-5/",
 "Inkling Interaction":"https://thinkingmachines.ai/news/inkling-interaction/",
@@ -4189,12 +4206,12 @@ const arcData={
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
 const benchData={
-  checked:"2026-12-17",
+  checked:"2026-12-19",
   items:[
-    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-15",
+    {key:"vals",name:"Vals Index",by:"Vals AI",badge:"INDEX",clr:["#34d399","#10b981"],url:"https://www.vals.ai/benchmarks/vals_index",updated:"2026-12-17",
      desc:{en:"One number for economic usefulness: agentic performance on finance, coding, legal and tax work, weighted by each sector. 48 models tested.",es:"Un solo n\u00famero para la utilidad econ\u00f3mica: desempe\u00f1o ag\u00e9ntico en tareas de finanzas, c\u00f3digo, legal e impuestos, ponderado por sector. 48 modelos evaluados.",pt:"Um \u00fanico n\u00famero para a utilidade econ\u00f4mica: desempenho ag\u00eantico em finan\u00e7as, c\u00f3digo, jur\u00eddico e impostos, ponderado por setor. 48 modelos avaliados."},
      top:[["GPT-6.3 Astra",71.74,"%"],["Claude Fable 5.2",70.35,"%"],["Gemini 4 Neon",69.76,"%"]]},
-    {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-12-06",
+    {key:"valsrsi",name:"Vals RSI Index",by:"Vals AI",badge:"RSI",clr:["#6b8aff","#34d399"],url:"https://www.vals.ai/benchmarks/rsi_index",updated:"2026-12-17",
      desc:{en:"Can a model do the research that builds the next model? Autonomous LLM R&D (compression, LM training, harness engineering, post-training) scored against published, human and frontier references. 24 models tested.",es:"\u00bfPuede un modelo hacer la investigaci\u00f3n que construye al siguiente? I+D aut\u00f3nomo de LLM (compresi\u00f3n, entrenamiento, harness, post-entrenamiento) puntuado contra referencias publicadas, humanas y de frontera. 24 modelos evaluados.",pt:"Um modelo consegue fazer a pesquisa que constr\u00f3i o pr\u00f3ximo? P&D aut\u00f4nomo de LLM (compress\u00e3o, treino, harness, p\u00f3s-treino) pontuado contra refer\u00eancias publicadas, humanas e de fronteira. 24 modelos avaliados."},
      top:[["Claude Fable 5.2",38,"%"],["Claude Opus 5.5",37.31,"%"],["Claude Fable 5.1",36.09,"%"]]},
     {key:"hss",name:"Humanity's Sixth Sense",by:"Scale Labs + Elorian",badge:"VISION",clr:["#fbbf24","#f97316"],url:"https://labs.scale.com/leaderboard/hss",updated:"2026-11-20",
@@ -5056,6 +5073,8 @@ const companyMeta = {
   "Grafana Labs":{d:"grafana.com",u:"https://grafana.com"},
   "InternLM":{d:"internlm.intern-ai.org.cn",u:"https://huggingface.co/internlm"},
   "Jina AI":{d:"jina.ai",u:"https://jina.ai"},
+  "Prime Intellect":{d:"primeintellect.ai",u:"https://www.primeintellect.ai"},
+  "PixVerse":{d:"pixverse.ai",u:"https://pixverse.ai"},
   "Google":{d:"google.com",u:"https://ai.google"},
   "Honda":{d:"global.honda",u:"https://global.honda/en/RandD/field/hgrx/honda-multi-fingered-hand/"},
   "Huawei":{d:"huawei.com",u:"https://www.huawei.com"},
