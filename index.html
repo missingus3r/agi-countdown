@@ -2081,6 +2081,10 @@ const models = [
 {name:"Muse Video 2",date:"2026-12-16",company:"Meta",open:false,intelligence:29,type:"Video Gen (30 s + audio)",cat:"video"},
 {name:"Muse Image 2",date:"2026-12-16",company:"Meta",open:false,intelligence:32,type:"Image Gen (edit by keyframe)",cat:"image"},
 {name:"PixVerse V7",date:"2026-12-15",company:"PixVerse",open:false,intelligence:28,type:"Video Gen (60 s, 2K, audio)",cat:"video"},
+{name:"Claude Opus 5.6",date:"2026-12-21",company:"Anthropic",open:false,intelligence:68,type:"LLM (frontier)",cat:"multi"},
+{name:"Claude Sonnet 5.6",date:"2026-12-21",company:"Anthropic",open:false,intelligence:65,type:"LLM (default Free plan)",cat:"multi"},
+{name:"GPT-6.2 Cyber",date:"2026-12-21",company:"OpenAI",open:false,intelligence:63,type:"LLM (cyber, acceso restringido)",cat:"llm"},
+{name:"Kimi K3.2 Flash",date:"2026-12-22",company:"Moonshot AI",open:false,intelligence:59,type:"LLM Flash 1M ctx (pesos pronto)",cat:"llm"},
 ];
 
 // URL map — official announcements, arxiv papers, GitHub repos
@@ -2141,6 +2145,10 @@ const modelUrls={
 "NV-Reason-CT":"https://developer.nvidia.com/blog/introducing-nv-reason-ct-open-3d-ct-vlm-for-radiologist-chain-of-thought-reasoning/",
 "FLUX 3 Action":"https://huggingface.co/blog/black-forest-labs/flux-3-action",
 "Claude Opus 5.5":"https://www.anthropic.com/claude-opus-5-5",
+"Claude Opus 5.6":"https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+"Claude Sonnet 5.6":"https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+"GPT-6.2 Cyber":"https://openai.com/index/introducing-gpt-6-2-cyber/",
+"Kimi K3.2 Flash":"https://www.kimi.com/blog/kimi-k3-2-flash",
 "GPT-6 Sol":"https://openai.com/index/introducing-gpt-6-sol-and-luna/",
 "GPT-6 Luna":"https://openai.com/index/introducing-gpt-6-sol-and-luna/",
 "Qwen3.8-Omni-Flash":"https://qwen.ai/blog?id=qwen3.8-omni-flash",
@@ -4198,10 +4206,10 @@ function render(){
 // Sources: https://arcprize.org/leaderboard (ARC Prize Verified, semi-private eval) + Kaggle 2026 public leaderboards.
 // Scores are numbers (percent); costs are display strings. ARC-AGI-3 costs are total run cost, not per task.
 const arcData={
-  updated:"2026-12-17",
+  updated:"2026-12-21",
   a1:{top:"GPT-6.1 Sol (High)",topShort:"GPT-6.1 Sol",score:98.5,cost:"$0.059/task",others:[["Gemini 4 Argon (Medium)",98.5,"$0.065/task"],["GPT-6.1 Sol (XHigh)",98.5,"$0.074/task"]]},
-  a2:{top:"GPT-6.2 Astra",score:95.8,cost:"—",others:[["GPT-6 Astra, Max",95.0,"$1.12/task"],["GPT-6.1 Sol (Max)",94.2,"$0.254/task"],["Gemini 4 Carbon",94.2,"—"]],kaggle:["Yi-Chia Chen @ Fields Model",91.25]},
-  a3:{pa:{top:"GPT-6.2 Astra",score:100.0,cost:"—"},std:{top:"GPT-6.3 Astra",score:83.0,cost:"—"},others:[["Claude Fable 5.2 · Standard",81.2,"—"],["Tufa Labs · Standard",72.6,"—"]],kaggle:["Tufa Labs",72.56]}
+  a2:{top:"GPT-6.2 Astra",score:95.8,cost:"—",others:[["Claude Opus 5.6",95.4,"—"],["GPT-6 Astra, Max",95.0,"$1.12/task"],["GPT-6.1 Sol (Max)",94.2,"$0.254/task"]],kaggle:["Yi-Chia Chen @ Fields Model",91.25]},
+  a3:{pa:{top:"GPT-6.2 Astra",score:100.0,cost:"—"},std:{top:"Claude Opus 5.6",score:86.6,cost:"—"},others:[["GPT-6.3 Astra · Standard",83.0,"—"],["Claude Fable 5.2 · Standard",81.2,"—"],["Tufa Labs · Standard",72.6,"—"]],kaggle:["Tufa Labs",72.56]}
 };
 // Frontier benchmarks shown under ARC in the Benchmarks tab. Edit ONLY this object when scores move.
 // top: [system, score, suffix]. "updated" is the date the source page states (or the day it was read, if it states none).
@@ -5526,6 +5534,8 @@ const pricingData=[
   {name:"GPT-6.1 Terra",provider:"OpenAI",cat:"llm",unit:"per_1m_tokens",input:1,output:5,free:false,url:"https://developers.openai.com/api/docs/models/gpt-6.1-terra",note:"Cached input $0.05/1M; >272K input 2x in / 1.5x out",verified:true},
   {name:"Claude Sonnet 5.5",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://platform.claude.com/docs/en/about-claude/pricing",note:"Cache read $0.10/1M",verified:true},
   {name:"Claude Opus 5.5",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://platform.claude.com/docs/en/about-claude/pricing",note:"Cache read $0.20/1M",verified:true},
+  {name:"Claude Opus 5.6",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:4,output:20,free:false,url:"https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",note:"Same price as Opus 5.5",verified:true},
+  {name:"Claude Sonnet 5.6",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",note:"Same price as Sonnet 5.5",verified:true},
   // ===== LLM (text/reasoning) =====
   {name:"Claude Opus 4.7",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:5,output:25,free:false,url:"https://platform.claude.com/docs/en/about-claude/pricing",note:"Cache read $0.50, batch 50% off",verified:true},
   {name:"Claude Fable 5.2",provider:"Anthropic",cat:"llm",unit:"per_1m_tokens",input:8,output:40,free:false,url:"https://platform.claude.com/docs/en/about-claude/pricing",note:"Cache read $0.20 (2.5%); fast mode available",verified:true},
@@ -5628,6 +5638,7 @@ const pricingData=[
   {name:"Kimi K2.6",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:0.60,output:2.50,free:false,url:"https://moonshot.ai/",note:"Not on platform.kimi.ai pricing (superseded by K3)",verified:false},
   {name:"Kimi K3",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:3,output:15,free:false,url:"https://platform.kimi.ai/docs/pricing/chat-k3",note:"Cache hit $0.30; 1M context",verified:true},
   {name:"Kimi K3.1 Pro",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:2,output:10,free:false,url:"https://platform.kimi.ai/docs/pricing/chat-k3",note:"Cached input $0.20; 1M context",verified:true},
+  {name:"Kimi K3.2 Flash",provider:"Moonshot",cat:"llm",unit:"per_1m_tokens",input:0.30,output:1.20,free:false,url:"https://www.kimi.com/blog/kimi-k3-2-flash",note:"1M context; API rolling out",verified:true},
   // ===== Embeddings =====
   {name:"text-embedding-3-large",provider:"OpenAI",cat:"embed",unit:"per_1m_tokens",input:0.13,output:0,free:false,url:"https://openai.com/api/pricing/",verified:false},
   {name:"text-embedding-3-small",provider:"OpenAI",cat:"embed",unit:"per_1m_tokens",input:0.02,output:0,free:false,url:"https://openai.com/api/pricing/",verified:false},
